@@ -271,6 +271,7 @@ footer a{text-decoration:none;margin-right:16px}
 .sim-tableau tr.reste td{font-weight:700;color:var(--cream)}
 .sim-tableau tr.net td{font-weight:700;color:var(--mint);font-family:var(--font-head);font-size:1.05rem}
 .sim-tableau td.neg{color:var(--amber)!important}
+.sim-devis{margin-top:14px;font-size:.95rem;color:var(--soft)}
 @media (max-width:700px){.ligne-barre{grid-template-columns:1fr;gap:8px}.sim-legende{margin-left:0}.piste{height:54px}.seg{padding:0 10px;font-size:.85rem}}
 </style>
 </head>
@@ -2670,26 +2671,26 @@ new IntersectionObserver(function(x){x.forEach(function(y){vois(y.isIntersecting
   <div class="w">
     <p class="sur monte">Trois offres</p>
     <h2 class="grand monte">Ce que vous y gagnez,<br><span class="vert">comparé à aujourd’hui.</span></h2>
-    <p class="chapo monte">Pas d’abonnement fixe : un pourcentage des paiements par carte et par virement, rien sur les chèques et les espèces. <span data-sim-intro>Sur notre exemple, un club de 50 000 € de cotisations qui perd 10 % aujourd’hui.</span></p>
+    <p class="chapo monte">Pas d’abonnement fixe : un pourcentage des paiements par carte et par virement, rien sur les chèques et les espèces. Le tarif dépend de votre club : il faut nous consulter. <span data-sim-intro>Sur notre exemple, un club de 50 000 € de cotisations qui perd 10 % aujourd’hui.</span></p>
     <div class="offres cascade">
       <div class="offre">
         <h3>OnCluby Mini</h3>
-        <p class="taux">2,9 %<small>des paiements encaissés</small></p>
+        <p class="taux">Sur devis<small>un pourcentage des paiements en ligne</small></p>
         <ul><li>Inscriptions et paiements en ligne</li><li>Relances et suivi de l’argent</li><li>Pièces justificatives</li><li>Tableau de bord et exports</li><li>Sans l’assistant</li></ul>
-        <div class="gain"><span>Comparé à aujourd’hui</span><div class="gain-duo"><div><b data-sim-gain="mini">+ 3 550 €</b><p data-sim-detail="mini">5 000 € récupérés, 1 450 € pour OnCluby.</p></div><div class="temps"><b>+ 51 h</b><p>rendues au bureau par saison, soit 17 soirs de bénévole de 3 h.</p></div></div></div>
+        <div class="gain"><span>Rendu au bureau</span><b>+ 51 h</b><p>par saison, soit 17 soirs de bénévole de 3 h.</p></div>
       </div>
       <div class="offre">
         <h3>OnCluby Pro</h3>
-        <p class="taux">4,9 %<small>des paiements encaissés</small></p>
+        <p class="taux">Sur devis<small>un pourcentage des paiements en ligne</small></p>
         <ul><li>Tout Mini</li><li>Les saisons, la suivante ouverte en un clic</li><li>Le site du club</li><li>Liste d’attente et messages aux familles</li><li>Cluby, 100 questions par mois</li></ul>
-        <div class="gain"><span>Comparé à aujourd’hui</span><div class="gain-duo"><div><b data-sim-gain="pro">+ 2 550 €</b><p data-sim-detail="pro">5 000 € récupérés, 2 450 € pour OnCluby.</p></div><div class="temps"><b>+ 75 h</b><p>rendues au bureau par saison, soit 25 soirs de bénévole de 3 h.</p></div></div></div>
+        <div class="gain"><span>Rendu au bureau</span><b>+ 75 h</b><p>par saison, soit 25 soirs de bénévole de 3 h.</p></div>
       </div>
       <div class="offre phare">
         <p class="tag">Avec la boutique</p>
         <h3>OnCluby Pro Max IA</h3>
-        <p class="taux">6,9 %<small>des paiements encaissés</small></p>
-        <ul><li>Tout Pro</li><li>La boutique en ligne, 2 % sur les ventes</li><li>Événements et stages</li><li>Cluby, sans limite</li></ul>
-        <div class="gain"><span>Comparé à aujourd’hui</span><div class="gain-duo"><div><b data-sim-gain="max">+ 1 550 €</b><p data-sim-detail="max">5 000 € récupérés, 3 450 € pour OnCluby.</p></div><div class="temps"><b>+ 97 h</b><p>rendues au bureau par saison, soit 32 soirs de bénévole de 3 h.</p></div></div></div>
+        <p class="taux">Sur devis<small>un pourcentage des paiements en ligne</small></p>
+        <ul><li>Tout Pro</li><li>La boutique en ligne</li><li>Événements et stages</li><li>Cluby, sans limite</li></ul>
+        <div class="gain"><span>Rendu au bureau</span><b>+ 97 h</b><p>par saison, soit 32 soirs de bénévole de 3 h.</p></div>
       </div>
     </div>
   </div>
@@ -2719,17 +2720,15 @@ new IntersectionObserver(function(x){x.forEach(function(y){vois(y.isIntersecting
         </div></div>
         <p class="groupe-barres">L’argent, sur une saison</p>
         <div class="ligne-barre" data-sim-ligne="avant"><b>Aujourd’hui</b><div class="piste"><div class="seg perdu"></div><div class="seg banque"></div></div></div>
-        <div class="ligne-barre" data-sim-ligne="mini"><b>Avec Mini</b><div class="piste"><div class="seg cout"></div><div class="seg banque"></div><div class="seg garde"></div></div></div>
-        <div class="ligne-barre" data-sim-ligne="pro"><b>Avec Pro</b><div class="piste"><div class="seg cout"></div><div class="seg banque"></div><div class="seg garde"></div></div></div>
-        <div class="ligne-barre" data-sim-ligne="max"><b>Avec Pro Max IA</b><div class="piste"><div class="seg cout"></div><div class="seg banque"></div><div class="seg garde"></div></div></div>
-        <div class="sim-legende"><span><i class="perdu"></i>Perdu</span><span><i class="banque"></i>Frais bancaires (votre banque, puis Stripe)</span><span><i class="cout"></i>OnCluby</span><span><i class="garde"></i>Gagné par le club</span></div>
+        <div class="ligne-barre" data-sim-ligne="avec"><b>Avec OnCluby</b><div class="piste"><div class="seg banque"></div><div class="seg garde"></div></div></div>
+        <div class="sim-legende"><span><i class="perdu"></i>Perdu</span><span><i class="banque"></i>Frais bancaires (votre banque, puis Stripe)</span><span><i class="garde"></i>Récupéré par le club, avant le tarif OnCluby</span></div>
         <div class="sim-tableau" data-sim-tableau></div>
       </div>
       <p class="groupe-barres">Le temps rendu au bureau, sur une saison</p>
       <div class="ligne-barre"><b>Avec Mini</b><div class="piste"><div class="seg heures" style="width:51%">51 h · 17 soirs · 3 semaines et demie</div></div></div>
       <div class="ligne-barre"><b>Avec Pro</b><div class="piste"><div class="seg heures" style="width:75%">75 h · 25 soirs · 5 semaines</div></div></div>
       <div class="ligne-barre"><b>Avec Pro Max IA</b><div class="piste"><div class="seg heures" style="width:97%">97 h · 32 soirs · 6 semaines et demie</div></div></div>
-      <p class="note">Le gain compare ce qui reste au club aujourd’hui (les cotisations, moins ce qui se perd et les frais de sa banque sur la carte) à ce qui lui reste avec OnCluby (moins le pourcentage OnCluby sur la carte et le virement, et les frais Stripe sur la carte : 1,5 % + 0,25 € par paiement). Plus le club passe à la carte, plus il récupère d’argent et de suivi. Les chèques et les espèces notés par le bureau ne sont commissionnés ni par OnCluby ni par Stripe. Exemple à refaire avec les chiffres de votre club, pas une promesse. Plus l’offre est complète, moins il reste d’argent, mais plus le bureau récupère de temps. Un soir de bénévole, c’est 3 h au club après le travail, du lundi au vendredi : 97 h, ce sont 32 soirs, plus de six semaines. Le temps, notre estimation pour 250 licenciés : Mini couvre les fiches, le suivi des paiements, les relances et les pièces (51 h) ; Pro ajoute la rentrée suivante (10 h), les messages aux familles (10 messages de 45 min → 5 min, 6 h 40), la liste d’attente (20 places de 10 min → 1 min, 3 h) et le site mis à jour sans prestataire (4 h) ; Pro Max IA ajoute la boutique (150 commandes de 6 min → 1 min au retrait, 12 h 30) et les événements (4 événements de 3 h → 30 min, 10 h).</p>
+      <p class="note">Le gain compare ce qui reste au club aujourd’hui (les cotisations, moins ce qui se perd et les frais de sa banque sur la carte) à ce qui lui reste avec OnCluby, avant son tarif (moins les frais Stripe sur la carte : 1,5 % + 0,25 € par paiement). Le tarif OnCluby, un pourcentage des paiements par carte et par virement, se retire de ce montant : il dépend de votre club, sur devis. Plus le club passe à la carte, plus il récupère d’argent et de suivi. Les chèques et les espèces notés par le bureau ne sont commissionnés ni par OnCluby ni par Stripe. Exemple à refaire avec les chiffres de votre club, pas une promesse. Plus l’offre est complète, plus le bureau récupère de temps. Un soir de bénévole, c’est 3 h au club après le travail, du lundi au vendredi : 97 h, ce sont 32 soirs, plus de six semaines. Le temps, notre estimation pour 250 licenciés : Mini couvre les fiches, le suivi des paiements, les relances et les pièces (51 h) ; Pro ajoute la rentrée suivante (10 h), les messages aux familles (10 messages de 45 min → 5 min, 6 h 40), la liste d’attente (20 places de 10 min → 1 min, 3 h) et le site mis à jour sans prestataire (4 h) ; Pro Max IA ajoute la boutique (150 commandes de 6 min → 1 min au retrait, 12 h 30) et les événements (4 événements de 3 h → 30 min, 10 h).</p>
     </div>
   </div>
 </section>
@@ -2790,7 +2789,6 @@ new IntersectionObserver(function(x){x.forEach(function(y){vois(y.isIntersecting
    ce qui se perd − les frais de sa banque sur la carte) à ce qui reste AVEC
    OnCluby (cotisations − OnCluby − Stripe), les frais bancaires en bleu. */
 (() => {
-  const OFFRES = { mini: { nom: 'Mini', taux: 0.029 }, pro: { nom: 'Pro', taux: 0.049 }, max: { nom: 'Pro Max IA', taux: 0.069 } }
   const STRIPE = { pct: 0.015, fixe: 0.25 }
   const q = (s) => document.querySelector(s), qa = (s) => [...document.querySelectorAll(s)]
   const eur = (n) => `${n < 0 ? '− ' : ''}${Math.round(Math.abs(n)).toLocaleString('fr-FR')} €`
@@ -2811,12 +2809,9 @@ new IntersectionObserver(function(x){x.forEach(function(y){vois(y.isIntersecting
     const enLigne = v.ca * (v.carte + v.virement) / 100
     const paiements = v.moyen > 0 ? Math.round(parCarte / v.moyen) : 0
     const stripe = parCarte * STRIPE.pct + paiements * STRIPE.fixe
-    const offres = Object.fromEntries(Object.entries(OFFRES).map(([k, o]) => {
-      const onclub = enLigne * o.taux
-      const reste = v.ca - onclub - stripe
-      return [k, { ...o, onclub, stripe, reste, gain: reste - resteAvant }]
-    }))
-    return { ...v, perdu, fraisBanque, resteAvant, parCarte, enLigne, paiements, stripe, offres }
+    // Le tarif OnClub est sur devis : le simulateur s'arrête avant lui.
+    const reste = v.ca - stripe
+    return { ...v, perdu, fraisBanque, resteAvant, parCarte, enLigne, paiements, stripe, reste, gain: reste - resteAvant }
   }
   function pinta() {
     const r = calcul(lire())
@@ -2824,9 +2819,8 @@ new IntersectionObserver(function(x){x.forEach(function(y){vois(y.isIntersecting
     out('ca', eur(r.ca)); out('perte', `${r.perte} %  ·  ${eur(r.perdu)}`); out('carteAvant', `${r.carteAvant} %`); out('banque', pct(r.banque))
     out('carte', `${r.carte} %`); out('virement', `${r.virement} %`); out('cash', `${100 - r.carte - r.virement} %`)
     out('moyen', eur(r.moyen)); out('nbPaiements', `${r.paiements.toLocaleString('fr-FR')} paiements par carte sur la saison`)
-    // L'échelle : ce que coûte la situation la plus chère.
-    const couts = { avant: r.perdu + r.fraisBanque, ...Object.fromEntries(Object.entries(r.offres).map(([k, o]) => [k, o.onclub + o.stripe + Math.max(o.gain, 0)])) }
-    const echelle = Math.max(...Object.values(couts), 1)
+    // L'échelle : la plus longue des deux barres.
+    const echelle = Math.max(r.perdu + r.fraisBanque, r.stripe + Math.max(r.gain, 0), 1)
     const pose = (el, n, texte, seuil = 0.09) => {
       el.toggleAttribute('data-vide', n <= 0)
       el.style.width = `${Math.max(n / echelle * 100, 0)}%`
@@ -2835,25 +2829,18 @@ new IntersectionObserver(function(x){x.forEach(function(y){vois(y.isIntersecting
     }
     const [perdu, banqueAvant] = qa('[data-sim-ligne="avant"] .seg')
     pose(perdu, r.perdu, `${eur(r.perdu)} perdus`, 0.2); pose(banqueAvant, r.fraisBanque, eur(r.fraisBanque))
-    for (const [k, o] of Object.entries(r.offres)) {
-      const [cout, stripe, garde] = qa(`[data-sim-ligne="${k}"] .seg`)
-      pose(cout, o.onclub, eur(o.onclub)); pose(stripe, o.stripe, eur(o.stripe))
-      pose(garde, Math.max(o.gain, 0), o.gain > echelle * 0.3 ? `${eur(o.gain)} gagnés` : eur(o.gain))
-      const g = q(`[data-sim-gain="${k}"]`), d = q(`[data-sim-detail="${k}"]`)
-      if (g) g.textContent = `${o.gain >= 0 ? '+ ' : ''}${eur(o.gain)}`
-      if (d) d.textContent = `${eur(r.perdu)} récupérés et ${eur(r.fraisBanque)} de frais de banque en moins ; ${eur(o.onclub)} pour OnCluby, ${eur(o.stripe)} pour Stripe.`
-    }
-    const cols = Object.values(r.offres)
-    const ligne = (titre, avant, f, cls = '') => `<tr class="${cls}"><td>${titre}</td><td>${avant}</td>${cols.map((o) => `<td class="${cls === 'net' && o.gain < 0 ? 'neg' : ''}">${f(o)}</td>`).join('')}</tr>`
-    q('[data-sim-tableau]').innerHTML = `<table><thead><tr><th></th><th>Aujourd’hui</th>${cols.map((o) => `<th>${o.nom}</th>`).join('')}</tr></thead><tbody>
-      ${ligne('Cotisations', eur(r.ca), () => eur(r.ca))}
-      ${ligne('Perdu', `− ${eur(r.perdu)}`, () => '0 €')}
-      ${ligne('Frais de votre banque', `− ${eur(r.fraisBanque)}`, () => '0 €')}
-      ${ligne(`Stripe (${r.paiements.toLocaleString('fr-FR')} paiements)`, '0 €', (o) => `− ${eur(o.stripe)}`)}
-      ${ligne('OnCluby', '0 €', (o) => `− ${eur(o.onclub)}`)}
-      ${ligne('Reste au club', eur(r.resteAvant), (o) => eur(o.reste), 'reste')}
-      ${ligne('Gagné par rapport à aujourd’hui', '', (o) => `${o.gain >= 0 ? '+ ' : ''}${eur(o.gain)}`, 'net')}
-    </tbody></table>`
+    const [stripe, garde] = qa('[data-sim-ligne="avec"] .seg')
+    pose(stripe, r.stripe, eur(r.stripe))
+    pose(garde, Math.max(r.gain, 0), r.gain > echelle * 0.3 ? `${eur(r.gain)} récupérés` : eur(r.gain))
+    const ligne = (titre, avant, avec, cls = '') => `<tr class="${cls}"><td>${titre}</td><td>${avant}</td><td class="${cls === 'net' && r.gain < 0 ? 'neg' : ''}">${avec}</td></tr>`
+    q('[data-sim-tableau]').innerHTML = `<table><thead><tr><th></th><th>Aujourd’hui</th><th>Avec OnCluby, avant son tarif</th></tr></thead><tbody>
+      ${ligne('Cotisations', eur(r.ca), eur(r.ca))}
+      ${ligne('Perdu', `− ${eur(r.perdu)}`, '0 €')}
+      ${ligne('Frais de votre banque', `− ${eur(r.fraisBanque)}`, '0 €')}
+      ${ligne(`Stripe (${r.paiements.toLocaleString('fr-FR')} paiements)`, '0 €', `− ${eur(r.stripe)}`)}
+      ${ligne('Reste au club', eur(r.resteAvant), eur(r.reste), 'reste')}
+      ${ligne('Récupéré par rapport à aujourd’hui', '', `${r.gain >= 0 ? '+ ' : ''}${eur(r.gain)}`, 'net')}
+    </tbody></table><p class="sim-devis">Le tarif OnCluby se retire de ce montant. Il dépend de votre club : il faut nous consulter.</p>`
     const intro = q('[data-sim-intro]')
     if (intro) intro.textContent = `Sur votre exemple, un club de ${eur(r.ca)} de cotisations qui perd ${r.perte} % aujourd’hui.`
   }
