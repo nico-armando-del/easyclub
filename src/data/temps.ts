@@ -63,7 +63,8 @@ export const TACHES = {
     calcul: 'listes, équipes, places',
     avantMin: 720, apresMin: 120, gainMin: 600,
     comment: 'la saison suivante s’ouvre, les groupes sont repris',
-    offre: 'pro', proportionnelle: false,
+    /* Dans Mini depuis le 30 novembre 2026 (FORMULE_MINIMALE.saisons = easypay). */
+    offre: 'mini', proportionnelle: false,
   },
   messages: {
     tache: 'Écrire aux familles',
@@ -116,7 +117,7 @@ export const HYPOTHESES =
   'Estimation OnCluby, pas une étude : 250 adhérents, 6 minutes pour recopier une fiche, 3 minutes de suivi par dossier, 40 familles relancées trois fois, 80 pièces à réclamer, 12 heures pour préparer la rentrée.'
 
 export const HYPOTHESES_OFFRES =
-  'Mini couvre les fiches, le suivi des paiements, les relances et les pièces (51 h). Pro ajoute la rentrée suivante (10 h), les messages aux familles (10 messages de 45 min ramenés à 5 min, 6 h 40), la liste d’attente (20 places de 10 min ramenées à 1 min, 3 h) et le site mis à jour sans prestataire (4 h). Pro Max IA ajoute la boutique (150 commandes de 6 min ramenées à 1 min au retrait, 12 h 30) et les événements (4 événements de 3 h ramenés à 30 min, 10 h).'
+  'Mini couvre les fiches, le suivi des paiements, les relances et les pièces (51 h), ainsi que la rentrée suivante (10 h). Pro ajoute les messages aux familles (10 messages de 45 min ramenés à 5 min, 6 h 40), la liste d’attente (20 places de 10 min ramenées à 1 min, 3 h) et le site mis à jour sans prestataire (4 h). Pro Max IA ajoute la boutique (150 commandes de 6 min ramenées à 1 min au retrait, 12 h 30) et les événements (4 événements de 3 h ramenés à 30 min, 10 h).'
 
 /** « 12 h 30 », « 40 min », « 0 h » ; en espagnol « 12 h 30 min ». */
 export function duree(min: number, langue: 'fr' | 'es' = 'fr'): string {

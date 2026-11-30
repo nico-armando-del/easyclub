@@ -5,8 +5,11 @@
   Les prix ne sont plus affichés (décision de Nico, 4 novembre 2026) : « il faut
   nous consulter ». Le contrôle (scripts/controle_seo.py) refuse tout taux publié.
   Source des droits par offre : /Users/bertone/Dev/onclub/
-  lib/entitlements/index.ts (FORMULE_MINIMALE), lue le 9 octobre 2026.
+  lib/entitlements/index.ts (FORMULE_MINIMALE), relue le 30 novembre 2026 : la saison
+  suivante passe dans Mini, Cluby seulement dans Pro Max IA.
 */
+
+import { TACHES } from './temps'
 
 export const SITE = 'https://oncluby.com'
 export const NOM = 'OnCluby'
@@ -42,6 +45,17 @@ export const TARIF_PHRASE = 'Le tarif dépend de votre club. Pour le connaître,
 
 export type CleOffre = 'mini' | 'pro' | 'max'
 
+/*
+  LES HEURES D'UNE OFFRE SE CALCULENT, ELLES NE SE TAPENT PAS : la somme des
+  minutes rendues (TACHES, src/data/temps.ts) des tâches que l'offre couvre,
+  la sienne et celles des offres d'en dessous, arrondie à l'heure. Déplacer une
+  tâche d'offre (la rentrée suivante passée dans Mini le 30 novembre) change
+  donc les heures sans autre retouche.
+*/
+const RANG_OFFRE: Record<CleOffre, number> = { mini: 0, pro: 1, max: 2 }
+const heuresDe = (cle: CleOffre) =>
+  Math.round(Object.values(TACHES).filter((t) => RANG_OFFRE[t.offre] <= RANG_OFFRE[cle]).reduce((s, t) => s + t.gainMin, 0) / 60)
+
 export type Offre = {
   cle: CleOffre
   nom: string
@@ -59,7 +73,7 @@ export const OFFRES: Offre[] = [
   {
     cle: 'mini',
     nom: 'OnCluby Mini',
-    heures: 51,
+    heures: heuresDe('mini'),
     ouvre: [
       'Inscriptions en ligne et séances d’essai',
       'Paiement par carte, ou échéancier encaissé par le club',
@@ -68,31 +82,30 @@ export const OFFRES: Offre[] = [
       'Pièces justificatives',
       'Exports en tableur',
       'Convocations, appel et compo du match',
+      'Saison suivante et réinscriptions',
     ],
   },
   {
     cle: 'pro',
     nom: 'OnCluby Pro',
-    heures: 75,
+    heures: heuresDe('pro'),
     phare: true,
     ouvre: [
       'Tout Mini',
-      'Saison suivante et réinscriptions',
       'Liste d’attente',
       'Messages aux familles',
       'Le site de l’association',
-      'Cluby, l’assistant : 100 questions par mois',
     ],
   },
   {
     cle: 'max',
     nom: 'OnCluby Pro Max IA',
-    heures: 97,
+    heures: heuresDe('max'),
     ouvre: [
       'Tout Pro',
       'La boutique, en ligne et au comptoir',
       'Événements et stages',
-      'Cluby, sans limite par mois',
+      'Cluby, l’assistant, sans limite de questions',
     ],
   },
 ]

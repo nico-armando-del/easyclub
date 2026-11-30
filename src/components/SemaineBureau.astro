@@ -54,8 +54,8 @@ export type TextesSemaine = {
   pieces: { asso: string; titre: string; sous: string; lignes: LigneMini[]; bouton: string }
   hypotheses: string
   note: string
-  /** À quelle offre se rapportent les 61 h : les durées viennent de temps.ts, jamais tapées. */
-  perimetre?: (gain: string, mini: string, pro: string) => string
+  /** À quelle offre se rapportent les 61 h : toutes dans Mini, vérifié à la construction (durées de temps.ts, jamais tapées). */
+  perimetre?: (gain: string) => string
   lien: string
   pause: string
   reprise: string
@@ -105,7 +105,7 @@ const FR: TextesSemaine = {
   },
   hypotheses: 'Voir les hypothèses',
   note: `Estimation pour ${ADHERENTS_REFERENCE} adhérents, pas une étude. Noms et montants fictifs.`,
-  perimetre: (g, mini, pro) => `Les ${g} : ${mini} dès Mini (fiches, paiements, relances, pièces), ${pro} de plus avec Pro (la rentrée suivante).`,
+  perimetre: (g) => `Les ${g}, toutes dès Mini : fiches, paiements, relances, pièces et rentrée suivante.`,
   lien: 'Calculer pour mon club',
   pause: 'Mettre en pause',
   reprise: 'Relancer l’animation',
@@ -128,9 +128,15 @@ const nb = (s: string) => s.replace(/ /g, NB)
 const lignes = CINQ_TACHES.map((c) => ({ avant: nb(duree(TACHES[c].avantMin ?? 0, langue)), apres: nb(duree(TACHES[c].apresMin ?? 0, langue)) }))
 const slots = await Promise.all([0, 1, 2, 3, 4].map(async (k) => (Astro.slots.has(`ecran-${k}`) ? await Astro.slots.render(`ecran-${k}`) : null)))
 const o = t.objets
-/* Le périmètre des 61 h : les quatre tâches de Mini, puis la rentrée suivante (Pro). */
+/*
+  Le périmètre des 61 h : depuis le 30 novembre 2026, les cinq tâches sont dans
+  Mini (la rentrée suivante y est passée). La phrase dit « toutes dès Mini » :
+  si une tâche quittait Mini, la construction s'arrête au lieu d'afficher faux.
+*/
 const gainDe = (offre: string) => CINQ_TACHES.filter((c) => TACHES[c].offre === offre).reduce((s, c) => s + (TACHES[c].gainMin ?? 0), 0)
-const perimetre = t.perimetre ? fine(t.perimetre(nb(TOTAL.gain), nb(duree(gainDe('mini'), langue)), nb(duree(gainDe('pro'), langue)))) : null
+const gainCinq = CINQ_TACHES.reduce((s, c) => s + (TACHES[c].gainMin ?? 0), 0)
+if (gainDe('mini') !== gainCinq) throw new Error('SemaineBureau : une des cinq tâches n’est plus dans Mini, la phrase de périmètre est à réécrire.')
+const perimetre = t.perimetre ? fine(t.perimetre(nb(TOTAL.gain))) : null
 const coche = '<svg class="coche" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg>'
 ---
 <section class="section semaine-section" id={id} aria-labelledby="t-semaine">

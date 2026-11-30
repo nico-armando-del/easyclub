@@ -22,7 +22,7 @@ const fil = [{ nom: t('Le temps gagné'), url: lien('/temps-gagne') }]
 const faq = [
   { question: t('Ces chiffres sont-ils une promesse ?'), reponse: t('Non. C’est une estimation OnCluby pour une association de 250 adhérents, pas une étude. Chaque hypothèse est écrite sur cette page : changez le nombre d’adhérents dans le calculateur, ou refaites le compte avec vos propres durées.') },
   { question: t('Pourquoi la rentrée suivante ne dépend-elle pas du nombre d’adhérents ?'), reponse: t('Parce que le travail de la rentrée tient surtout aux groupes, aux créneaux et aux places à rouvrir, pas au nombre de dossiers. Le calculateur la garde donc fixe : 12 heures aujourd’hui, 2 heures avec OnCluby.') },
-  { question: t('Pourquoi le temps rendu change-t-il avec l’offre ?'), reponse: t('Parce que chaque offre prend en charge plus de tâches. Mini couvre les fiches, les paiements, les relances et les pièces. Pro ajoute la rentrée, les messages, la liste d’attente et le site. Pro Max IA ajoute la boutique et les événements.') },
+  { question: t('Pourquoi le temps rendu change-t-il avec l’offre ?'), reponse: t('Parce que chaque offre prend en charge plus de tâches. Mini couvre les fiches, les paiements, les relances, les pièces et la rentrée. Pro ajoute les messages, la liste d’attente et le site. Pro Max IA ajoute la boutique et les événements.') },
 ]
 ---
 <Layout
@@ -85,7 +85,7 @@ const faq = [
         {OFFRES.map((o) => <li><b class="num">≈ {o.heures} h</b><span>{o.nom}</span></li>)}
       </ul>
       <p class="note">{t('Estimation OnCluby pour 250 adhérents, pas une étude.')}</p>
-      <Repli titre={t('Comment on arrive à 51, 75 et 97 h')}>
+      <Repli titre={t('Comment on arrive à {a}, {b} et {c} h', { a: OFFRES[0].heures, b: OFFRES[1].heures, c: OFFRES[2].heures })}>
         <ul>{t(HYPOTHESES_OFFRES).split(/(?<=\))\.\s+/).map((phrase) => <li>{phrase.replace(/\.$/, '')}.</li>)}</ul>
       </Repli>
       <Repli titre={t('Ce que Pro et Pro Max IA ajoutent')}>

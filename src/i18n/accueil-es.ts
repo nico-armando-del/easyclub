@@ -99,7 +99,7 @@ export const SEMAINE_ES: TextesSemaine = {
   },
   hypotheses: 'Ver las hipótesis',
   note: `Estimación para ${N} socios, no un estudio. Nombres e importes ficticios.`,
-  perimetre: (g, mini, pro) => `Las ${g}: ${mini} desde Mini (fichas, pagos, recordatorios, justificantes), ${pro} más con Pro (el inicio de temporada).`,
+  perimetre: (g) => `Las ${g}, todas desde Mini: fichas, pagos, recordatorios, justificantes y el inicio de temporada.`,
   lien: 'Calcular para mi club',
   pause: 'Pausar',
   reprise: 'Reanudar la animación',
