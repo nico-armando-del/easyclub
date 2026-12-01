@@ -58,6 +58,11 @@
       "source": "/blog",
       "destination": "/ressources",
       "permanent": true
+    },
+    {
+      "source": "/formules",
+      "destination": "/tarifs",
+      "permanent": true
     }
   ],
   "headers": [

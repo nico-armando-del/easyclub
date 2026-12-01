@@ -1,0 +1,47 @@
+<section class="bandeau-fin" aria-label="Demander une démo">
+  <div class="cadre">
+    <h2>Moins de paperasse. <span class="second">Plus de moments.</span></h2>
+    <a class="bouton plein" href="index.html#haut" data-contact>Demander une démo <span class="fl">→</span></a>
+  </div>
+</section>
+<footer>
+  <div class="cadre">
+    <div class="colonnes">
+      <div><a class="marque" href="index.html"><img src="img/logo.svg" alt="" width="40" height="20">OnCluby</a><p style="margin-top:12px;max-width:28ch;color:var(--doux);font-size:14.5px">La plateforme de gestion des clubs et associations, sportives ou artistiques.</p></div>
+      <div><h3>Produit</h3><ul><li><a href="fonctionnalites.html">Fonctionnalités</a></li><li><a href="index.html#site">Site du club</a></li><li><a href="index.html#cluby">Cluby</a></li><li><a href="formules.html">Formules</a></li></ul></div>
+      <div><h3>Fonctionnalités</h3><ul><li><a href="fonctionnalites.html#inscrire">Inscrire</a></li><li><a href="fonctionnalites.html#encaisser">Encaisser</a></li><li><a href="fonctionnalites.html#organiser">Organiser</a></li><li><a href="fonctionnalites.html#vendre">Vendre</a></li></ul></div>
+      <div><h3>Ressources</h3><ul><li><a href="ressources.html#guides">Guides pratiques</a></li><li><a href="ressources.html#articles">Articles</a></li><li><a href="ressources.html#comparatifs">Comparatifs et outils</a></li></ul></div>
+      <div><h3>Pour qui</h3><ul><li><a href="pour-qui.html#sports">Clubs de sport</a></li><li><a href="pour-qui.html#activites">Musique et théâtre</a></li><li><a href="pour-qui.html#profils">Votre rôle</a></li></ul></div>
+      <div><h3>OnCluby</h3><ul><li><a href="https://oncluby.com/demo" data-contact>Contact</a></li><li><a href="https://oncluby.com/recommander">Transmettre à mon club</a></li><li><a href="https://oncluby.com/mentions-legales">Mentions légales</a></li><li><a href="https://oncluby.com/conditions">Conditions générales</a></li><li><a href="https://oncluby.com/confidentialite">Confidentialité</a></li><li><a href="https://oncluby.com/credits-photos">Crédits photos</a></li></ul></div>
+    </div>
+    <div class="bas"><span>© 2026 OnCluby</span><span class="langues-pied"><b>Français</b><a href="{{ES}}" hreflang="es" lang="es">Español</a></span></div>
+  </div>
+  <div class="grand-mot" aria-hidden="true">OnCluby</div>
+</footer>
+<dialog class="demande" id="demande-demo" aria-labelledby="titre-demande">
+  <form method="dialog" class="formulaire" id="formulaire-demo" novalidate>
+    <button class="fermer" type="button" aria-label="Fermer" data-fermer>×</button>
+    <div class="etape-form">
+      <h2 id="titre-demande">Demander une démo</h2>
+      <p class="chapeau">Quelques mots sur votre club, puis vous nous l’envoyez par WhatsApp ou par e-mail. On vous recontacte pour fixer le rendez-vous.</p>
+      <div class="champs">
+        <label>Prénom<input name="prenom" required autocomplete="given-name"></label>
+        <label>Nom<input name="nom" required autocomplete="family-name"></label>
+        <label class="large">Nom du club ou de l’association<input name="club" required autocomplete="organization"></label>
+        <label class="large">Votre rôle au club<select name="poste" required><option value="">Choisir</option><option>Président ou présidente</option><option>Trésorier ou trésorière</option><option>Secrétaire</option><option>Membre du bureau</option><option>Coach ou encadrant</option><option>Salarié du club</option><option>Autre</option></select></label>
+        <label class="large">E-mail ou téléphone<input name="contact" required autocomplete="email"></label>
+        <label class="large">Message<textarea name="message" rows="3" placeholder="Votre activité, le nombre d’adhérents, ce qui vous prend du temps…"></textarea></label>
+      </div>
+      <p class="erreur-form" role="alert" hidden>Il manque le prénom, le nom, le club, le rôle ou un moyen de vous recontacter.</p>
+      <button class="bouton plein" type="submit">Préparer ma demande</button>
+    </div>
+    <div class="merci" hidden>
+      <span class="rond-ok">{{ICO:coche}}</span>
+      <h2>Votre demande est prête.</h2>
+      <p class="chapeau">Envoyez-la-nous d’un geste : le message est déjà écrit avec vos réponses.</p>
+      <div class="envois"><a class="bouton plein" data-envoi="whatsapp" href="https://wa.me/33645049227" target="_blank" rel="noopener">Envoyer par WhatsApp</a><a class="bouton clair" data-envoi="email" href="mailto:onclub.contact@gmail.com">Envoyer par e-mail</a></div>
+      <p class="sous">Rien n’est enregistré sur le site : seul votre message nous parvient.</p>
+    </div>
+  </form>
+</dialog>
+<script src="site.js"></script>

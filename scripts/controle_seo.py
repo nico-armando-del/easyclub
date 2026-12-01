@@ -313,12 +313,13 @@ for u in smap:
         if f"({u})" not in lles: err("llms-es.txt", "LLMS", f"{u} absente de llms-es.txt")
     elif u not in ll: err("llms.txt", "LLMS", f"{u} absente de llms.txt")
 
-# le calculateur de l'accueil (et de l'accueil espagnol) : 66 h → 5 h pour 250 adhérents
-for accueil in ("index.html", "es.html"):
+# le calculateur (accueil espagnol et page « Temps gagné ») : 66 h → 5 h pour 250 adhérents.
+# L'accueil français (site v4, 1er décembre 2026) n'a plus de calculateur : il mène à /temps-gagne.
+for accueil in ("es.html", "temps-gagne.html"):
     if not os.path.isfile(os.path.join(ROOT, accueil)): continue
     acc = open(os.path.join(ROOT, accueil), encoding="utf-8").read()
     mc = re.search(r'data-calculateur="([^"]+)"', acc)
-    if not mc: err(accueil, "CALCULATEUR", "calculateur absent de l'accueil")
+    if not mc: err(accueil, "CALCULATEUR", "calculateur absent de la page")
     else:
         taches = json.loads(html.unescape(mc.group(1)))
         av, ap = sum(t["avant"] for t in taches), sum(t["apres"] for t in taches)

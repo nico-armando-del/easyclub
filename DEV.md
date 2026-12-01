@@ -526,3 +526,21 @@ En partant du bas.
 9. Justificatifs
 10. Exports
 11. Emails groupés · coupe en premier
+
+## Le site v4 (depuis le 1er décembre 2026)
+
+L'accueil, /fonctionnalites, /tarifs (la page « Formules »), /pour-qui, /ressources, les articles et les
+guides français ne sont plus des pages Astro : ils viennent du dossier `v4/` (modèle linearity.io, DA de
+l'appli : fond sauge, vert forêt, Cluby).
+
+- On modifie `v4/src/*.html` (en-tête `_entete.html`, pied `_pied.html`, mini-écrans `v4/src/mini/`),
+  `v4/site.css`, `v4/site.js` ou `v4/img/`, puis on lance `python3 scripts/v4.py` (Pillow requis) :
+  les pages sont réécrites dans `public/` à leurs adresses, les fichiers statiques dans `public/v4/`.
+  Les pages générées de `public/` ne s'éditent pas à la main ; elles sont commitées (Vercel ne lance pas v4.py).
+- Les articles et guides v4 se régénèrent depuis `src/content/` avec `python3 v4/articles.py`.
+- L'en-tête SEO de chaque page (titre, description, hreflang, Open Graph, données structurées) est dans
+  `v4/tetes.json` ; la FAQ balisée est recalculée depuis la FAQ visible.
+- « Demander une démo » ouvre une fenêtre (ou mène à /demo sans JavaScript) ; rien n'est stocké : la
+  demande part par WhatsApp ou par e-mail, envoyée par la personne elle-même.
+- Les pages espagnoles et toutes les autres pages françaises restent en Astro ; les gabarits Astro des
+  pages remplacées sont dans `src/gabarits/`, importés par /es.

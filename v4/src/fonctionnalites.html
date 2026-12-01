@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OnCluby · Fonctionnalités</title>
+<meta name="description" content="Les 22 fonctionnalités d’OnCluby, la plateforme de gestion des clubs et associations, en six familles : inscrire, encaisser, organiser, communiquer, vendre, piloter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+{{ENTETE}}
+<main id="haut">
+  <section class="heros-page" aria-labelledby="titre-page">
+    <div class="ciel" aria-hidden="true"></div>
+    <div class="cadre">
+      <h1 id="titre-page">Tout ce que fait la plateforme, <span class="vert">famille par famille.</span></h1>
+      <p class="chapeau">22 fonctionnalités en six familles, de l’inscription aux exports comptables. Chacune remplace une tâche que le bureau faisait à la main.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="bouton plein" href="index.html#haut" data-contact>Demander une démo <span class="fl">→</span></a><a class="bouton clair" href="formules.html">Voir les formules</a></div>
+    </div>
+  </section>
+
+  <nav class="barre-familles" aria-label="Les six familles">
+    <div class="cadre"><div class="defile-x">
+      <a href="#inscrire">{{ICO:inscrire}}Inscrire</a><a href="#encaisser">{{ICO:encaisser}}Encaisser</a><a href="#organiser">{{ICO:organiser}}Organiser</a><a href="#communiquer">{{ICO:communiquer}}Communiquer</a><a href="#vendre">{{ICO:vendre}}Vendre</a><a href="#piloter">{{ICO:piloter}}Piloter</a>
+    </div></div>
+  </nav>
+
+  <section aria-label="Les fonctionnalités" style="padding-top:20px">
+    <div class="cadre">
+      <article class="fcarte famille apparait" id="inscrire">
+        <div class="fcopie">
+          <div class="grappe" aria-hidden="true"><span>{{ICO:inscrire}}</span><span>{{ICO:parent}}</span><span>{{ICO:fichier}}</span></div>
+          <h2>Inscrire. <span class="second">La famille s’inscrit seule.</span></h2>
+          <div class="liste-fonc">
+            <div class="fonc"><b>Inscription en ligne</b><span>Un seul formulaire pour toute la famille, le montant se calcule à chaque choix.</span></div>
+            <div class="fonc"><b>Pièces justificatives</b><span>Déposées en photo, contrôlées, relancées en un clic.</span></div>
+            <div class="fonc"><b>Séances d’essai</b><span>Les nouveaux réservent seuls, vous savez qui vient.</span></div>
+            <div class="fonc"><b>Réinscriptions prioritaires</b><span>Les anciens d’abord, leur place gardée.</span></div>
+            <div class="fonc"><b>Liste d’attente</b><span>La place libérée, proposée au suivant de la file.</span></div>
+          </div>
+        </div>
+        <div class="fvisuel menthe">{{MINI:inscriptions}}</div>
+      </article>
+
+      <article class="fcarte inverse famille apparait" id="encaisser">
+        <div class="fcopie">
+          <div class="grappe" aria-hidden="true"><span>{{ICO:encaisser}}</span><span>{{ICO:tresor}}</span><span>{{ICO:aide}}</span></div>
+          <h2>Encaisser. <span class="second">Chaque euro dû reste visible.</span></h2>
+          <div class="liste-fonc">
+            <div class="fonc"><b>Paiement en ligne</b><span>La cotisation payée par carte, dès l’inscription, chez Stripe.</span></div>
+            <div class="fonc"><b>Relance d’un clic</b><span>Le message est prêt, mot pour mot. Rien ne part sans vous.</span></div>
+            <div class="fonc"><b>Aides déduites</b><span>Pass’Sport déduit à l’inscription, son code au dossier.</span></div>
+          </div>
+        </div>
+        <div class="fvisuel foret">{{MINI:paiements}}</div>
+      </article>
+
+      <article class="fcarte famille apparait" id="organiser">
+        <div class="fcopie">
+          <div class="grappe" aria-hidden="true"><span>{{ICO:organiser}}</span><span>{{ICO:coach}}</span><span>{{ICO:compo}}</span></div>
+          <h2>Organiser. <span class="second">La saison sans tout refaire.</span></h2>
+          <div class="liste-fonc">
+            <div class="fonc"><b>Saison suivante</b><span>La rentrée préparée à partir de la saison qui se termine.</span></div>
+            <div class="fonc"><b>Espace encadrant</b><span>L’appel depuis son téléphone, sans compte.</span></div>
+            <div class="fonc"><b>Convocations en ligne</b><span>Les familles répondent présent ou absent, sans compte.</span></div>
+            <div class="fonc"><b>Compo du match</b><span>Un geste, et le joueur est à son poste.</span></div>
+          </div>
+        </div>
+        <div class="fvisuel sauge">{{MINI:planning}}</div>
+      </article>
+
+      <article class="fcarte inverse famille apparait" id="communiquer">
+        <div class="fcopie">
+          <div class="grappe" aria-hidden="true"><span>{{ICO:communiquer}}</span><span>{{ICO:site}}</span><span><img src="img/cluby.png" alt="" style="width:30px;border-radius:50%"></span></div>
+          <h2>Communiquer. <span class="second">Le bon message aux bonnes familles.</span></h2>
+          <div class="liste-fonc">
+            <div class="fonc"><b>Messages aux familles</b><span>Par équipe, par cours ou à tout le club, depuis un brouillon.</span></div>
+            <div class="fonc"><b>Site de l’association</b><span>À vos couleurs, mis à jour sans prestataire.</span></div>
+            <div class="fonc"><b>Assistant Cluby</b><span>Vous demandez en une phrase, il prépare. Vous confirmez.</span></div>
+          </div>
+        </div>
+        <div class="fvisuel verre">{{MINI:cluby}}</div>
+      </article>
+
+      <article class="fcarte famille apparait" id="vendre">
+        <div class="fcopie">
+          <div class="grappe" aria-hidden="true"><span>{{ICO:vendre}}</span><span>{{ICO:carte}}</span><span>{{ICO:essai}}</span></div>
+          <h2>Vendre. <span class="second">Sans cagnotte à part.</span></h2>
+          <div class="liste-fonc">
+            <div class="fonc"><b>Boutique en ligne</b><span>Maillots et équipements commandés en ligne, retrait au club.</span></div>
+            <div class="fonc"><b>Vente au comptoir</b><span>Un maillot vendu au stand, le stock suit en ligne.</span></div>
+            <div class="fonc"><b>Événements et stages</b><span>Les places se réservent et se paient en ligne.</span></div>
+          </div>
+        </div>
+        <div class="fvisuel sauge">{{MINI:boutique}}</div>
+      </article>
+
+      <article class="fcarte inverse famille apparait" id="piloter">
+        <div class="fcopie">
+          <div class="grappe" aria-hidden="true"><span>{{ICO:piloter}}</span><span>{{ICO:export}}</span><span>{{ICO:licence}}</span></div>
+          <h2>Piloter. <span class="second">Les chiffres prêts quand il faut.</span></h2>
+          <div class="liste-fonc">
+            <div class="fonc"><b>Suivi des paiements</b><span>Qui a payé, qui doit, au centime, sans tableur.</span></div>
+            <div class="fonc"><b>Exports comptables</b><span>Comptabilité, inscriptions et licences en tableur.</span></div>
+            <div class="fonc"><b>Liste des licences</b><span>Qui déclarer, prêt pour l’espace fédéral.</span></div>
+            <div class="fonc"><b>Reprise des fichiers</b><span>Vos tableurs repris, vos anciens reconnus.</span></div>
+          </div>
+        </div>
+        <div class="fvisuel foret">{{MINI:accueil}}</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="offres" aria-labelledby="titre-offres" style="padding-top:0" data-rangee>
+    <div class="cadre">
+      <div class="outils-tete apparait"><div style="display:flex;flex-direction:column;gap:10px"><h2 id="titre-offres">Trois formules, <span class="second">une seule plateforme.</span></h2><p class="chapeau">On choisit la formule ensemble, en démo. <a class="lien" href="formules.html">Voir les formules</a></p></div><div class="fleches"><button type="button" aria-label="Précédent">{{ICO:gauche}}</button><button type="button" aria-label="Suivant">{{ICO:droite}}</button></div></div>
+      <div class="rangee">
+        <a class="carte-outil" href="formules.html"><span class="pico">{{ICO:inscrire:pico}}</span><h3>Mini</h3><p>Inscriptions, paiements, pièces, convocations, espace encadrant, exports, licences et saison suivante.</p><span class="plus" aria-hidden="true">{{ICO:fleche}}</span></a>
+        <a class="carte-outil" href="formules.html"><span class="pico">{{ICO:communiquer:pico}}</span><h3>Pro</h3><p>Mini, plus la liste d’attente, les messages aux familles et le site du club.</p><span class="plus" aria-hidden="true">{{ICO:fleche}}</span></a>
+        <a class="carte-outil" href="formules.html"><span class="pico">{{ICO:vendre:pico}}</span><h3>Pro Max IA</h3><p>Pro, plus la boutique en ligne, la vente au comptoir, les événements, les stages et Cluby.</p><span class="plus" aria-hidden="true">{{ICO:fleche}}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" aria-labelledby="titre-questions" style="padding-top:0">
+    <div class="cadre faq">
+      <div class="gauche apparait"><h2 id="titre-questions">Questions sur les fonctionnalités</h2></div>
+      <div class="apparait">
+        <details><summary>Faut-il installer quelque chose ?</summary><p>Non. OnCluby est une plateforme en ligne : le bureau l’ouvre dans son navigateur, les coachs et les familles passent par des liens.</p></details>
+        <details><summary>Peut-on commencer avec une seule famille de fonctionnalités ?</summary><p>On en parle en démo : on part de ce qui vous prend le plus de temps, et on règle le reste avec vous.</p></details>
+        <details><summary>Les paiements passent-ils par le club ?</summary><p>Les paiements par carte passent par Stripe et arrivent au club. La carte de la famille n’est jamais vue ni gardée par OnCluby. Les chèques et espèces s’enregistrent à la main.</p></details>
+        <details><summary>Cluby envoie-t-il des messages tout seul ?</summary><p>Non. Cluby prépare, le bureau relit et confirme. Rien ne part sans un clic.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+{{PIED}}
+</body>
+</html>
