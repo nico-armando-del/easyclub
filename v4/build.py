@@ -56,11 +56,11 @@ ICO = {
 def ico(n, cls='ico'):
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO[n]}</svg>'
 FONCS = [
- ('Inscrire', [('Inscription en ligne',1),('Pièces justificatives',1),('Séances d’essai',1),('Réinscriptions prioritaires',1),('Liste d’attente',2)]),
- ('Encaisser', [('Paiement en ligne',1),('Relance d’un clic',1),('Aides déduites',1)]),
- ('Organiser', [('Saison suivante',1),('Espace encadrant',1),('Convocations en ligne',1),('Compo du match',1)]),
- ('Communiquer', [('Messages aux familles',2),('Site de l’association',2),('Assistant Cluby',3)]),
- ('Vendre', [('Boutique en ligne',3),('Vente au comptoir',3),('Événements et stages',3)]),
+ ('Inscrire', [('Inscription en ligne',1),('Formulaire d’inscription sur mesure',1),('Séances d’essai',1),('Pièces justificatives',1),('Réinscriptions',1),('Liste d’attente',2),('Pièces lues par l’IA',3)]),
+ ('Encaisser', [('Paiement en ligne',1),('Relance d’un clic',1),('Aides déduites',1),('Bon ou mauvais payeur',3)]),
+ ('Organiser', [('Cours et horaires',1),('Saison suivante',1),('Planning des coachs, salles et terrains',2),('Espace coach',2),('Effectifs',2),('Convocations et compo du match',2),('Événements et stages',2)]),
+ ('Communiquer', [('Messages aux familles, e-mail et WhatsApp',1),('Site du club, à vos couleurs',2),('Site modifiable, avec Cluby',3),('Assistant Cluby',3)]),
+ ('Vendre', [('Boutique en ligne',3),('Vente au comptoir',3)]),
  ('Piloter', [('Suivi des paiements',1),('Exports comptables',1),('Liste des licences',1),('Reprise des fichiers',1)]),
 ]
 def comparatif():

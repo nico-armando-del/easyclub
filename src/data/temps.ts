@@ -71,7 +71,8 @@ export const TACHES = {
     calcul: '10 messages, 45 min → 5 min chacun',
     avantMin: 450, apresMin: 50, gainMin: 400,
     comment: 'la liste des destinataires est déjà faite',
-    offre: 'pro', proportionnelle: false,
+    /* Dans Mini depuis le 1er décembre 2026 : la communication (e-mail et WhatsApp) est dans Mini. */
+    offre: 'mini', proportionnelle: false,
   },
   attente: {
     tache: 'Gérer la liste d’attente',
@@ -84,7 +85,7 @@ export const TACHES = {
     tache: 'Mettre le site à jour',
     calcul: 'sans attendre un prestataire',
     avantMin: null, apresMin: null, gainMin: 240,
-    comment: 'vous demandez le changement, vous relisez, vous publiez',
+    comment: 'le planning, les tarifs et les places se mettent à jour tout seuls',
     offre: 'pro', proportionnelle: false,
   },
   boutique: {
@@ -99,7 +100,8 @@ export const TACHES = {
     calcul: '4 événements, 3 h → 30 min chacun',
     avantMin: 720, apresMin: 120, gainMin: 600,
     comment: 'chaque stage a sa page d’inscription',
-    offre: 'max', proportionnelle: false,
+    /* Dans Pro depuis le 1er décembre 2026. */
+    offre: 'pro', proportionnelle: false,
   },
 } satisfies Record<string, Tache>
 
