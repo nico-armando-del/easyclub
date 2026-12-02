@@ -376,6 +376,7 @@ STRUCTURE = {
         (f'<a class="connexion langue" href="{{{{ES}}}}" {_ES} aria-label="Español">ES</a>', f'<a class="connexion langue" href="{{{{ES}}}}" {_FR} data-fr="1" aria-label="Français">{{{{BRUT:FR}}}}</a>'),
         (f'<a href="{{{{ES}}}}" {_ES}>Español</a>', f'<a href="{{{{ES}}}}" {_FR}>{{{{BRUT:Français}}}}</a>'),
         ('https://oncluby.com/comparatif/', 'https://oncluby.com/es/comparatif/'), ('https://oncluby.com/temps-gagne', 'https://oncluby.com/es/temps-gagne'),
+        ('<a class="connexion" href="https://app.oncluby.com"', '<a class="connexion" href="https://app.oncluby.com/?langue=es"'), ('<a href="https://app.oncluby.com"', '<a href="https://app.oncluby.com/?langue=es"'),
     ],
     '_pied': [
         (f'<b>Français</b><a href="{{{{ES}}}}" {_ES}>Español</a>', f'<a href="{{{{ES}}}}" {_FR}>{{{{BRUT:Français}}}}</a><b>{{{{BRUT:Español}}}}</b>'),
