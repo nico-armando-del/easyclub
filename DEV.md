@@ -542,5 +542,9 @@ l'appli : fond sauge, vert forêt, Cluby).
   `v4/tetes.json` ; la FAQ balisée est recalculée depuis la FAQ visible.
 - « Demander une démo » ouvre une fenêtre (ou mène à /demo sans JavaScript) ; rien n'est stocké : la
   demande part par WhatsApp ou par e-mail, envoyée par la personne elle-même.
-- Les pages espagnoles et toutes les autres pages françaises restent en Astro ; les gabarits Astro des
-  pages remplacées sont dans `src/gabarits/`, importés par /es.
+- En espagnol, les mêmes 25 pages (/es…) sont fabriquées par `python3 scripts/v4.py` depuis les sources
+  françaises : `v4/es.py` remplace chaque phrase par sa traduction de `v4/textes_es.py`. Une phrase française
+  nouvelle ou changée arrête le script : `python3 v4/es.py --manque` la donne, on l'ajoute dans `textes_es.py`.
+  Les articles et guides espagnols viennent de `src/content/es` (`python3 v4/articles.py --es`).
+- Les autres pages (sports, activités, fiches de fonctionnalité, démo, légales, /en), dans les deux langues,
+  restent en Astro.

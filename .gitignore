@@ -8,3 +8,6 @@ dist/
 
 # Pages v4 assemblées par v4/build.py (intermédiaires) : scripts/v4.py les recopie dans public/
 /v4/*.html
+/v4/es/
+/v4/src-es/
+/v4/site-es.js

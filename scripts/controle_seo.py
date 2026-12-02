@@ -272,7 +272,7 @@ for rel, p in sorted(pages.items()):
             if it and it[-1].get("item") != url: err(rel, "LD_FIL", "dernier élément != canonical")
             if not p.fil: err(rel, "FIL_VISIBLE", "fil d'Ariane balisé mais pas affiché")
     if "Organization" not in types or "WebSite" not in types: err(rel, "LD_ORG", "Organization ou WebSite absent")
-    if "/" in rel and "BreadcrumbList" not in types: err(rel, "LD_FIL", "page de niveau 2 sans fil d'Ariane balisé")
+    if "/" in rel.removeprefix("es/") and "BreadcrumbList" not in types: err(rel, "LD_FIL", "page de niveau 2 sans fil d'Ariane balisé")
     if p.fil and "BreadcrumbList" not in types: err(rel, "LD_FIL", "fil d'Ariane visible mais pas balisé")
     for taux in re.findall(r"(\d[,.]\d0)\s?%", texte): faits.setdefault(taux.replace(".", ","), set()).add(rel)
 
@@ -313,9 +313,9 @@ for u in smap:
         if f"({u})" not in lles: err("llms-es.txt", "LLMS", f"{u} absente de llms-es.txt")
     elif u not in ll: err("llms.txt", "LLMS", f"{u} absente de llms.txt")
 
-# le calculateur (accueil espagnol et page « Temps gagné ») : 66 h → 5 h pour 250 adhérents.
-# L'accueil français (site v4, 1er décembre 2026) n'a plus de calculateur : il mène à /temps-gagne.
-for accueil in ("es.html", "temps-gagne.html"):
+# le calculateur (pages « Temps gagné » française et espagnole) : 66 h → 5 h pour 250 adhérents.
+# Les accueils (site v4, décembre 2026) n'ont plus de calculateur : ils mènent à /temps-gagne.
+for accueil in ("es/temps-gagne.html", "temps-gagne.html"):
     if not os.path.isfile(os.path.join(ROOT, accueil)): continue
     acc = open(os.path.join(ROOT, accueil), encoding="utf-8").read()
     mc = re.search(r'data-calculateur="([^"]+)"', acc)

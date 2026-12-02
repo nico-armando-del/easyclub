@@ -255,7 +255,7 @@
     { nom: 'La boutique', mots: ['boutique', 'maillot', 'vente', 'vendre', 'stock', 'équipement', 'equipement', 'stand'],
       dit: 'Maillots et équipements <b>vendus en ligne ou au stand</b>, avec le stock qui suit tout seul.' },
     { nom: 'Le site du club', mots: ['site', 'web', 'page', 'photo', 'internet', 'vitrine'],
-      dit: 'Le site du club est inclus, à vos couleurs. <b>Il se modifie en cliquant dessus</b> et il est branché sur les inscriptions.' },
+      dit: 'Le site du club, à vos couleurs. <b>Il se modifie en cliquant dessus</b> et il est branché sur les inscriptions.' },
   ]
   const ECRANS = ['inscriptions', 'paiements', 'planning', 'whatsapp', 'boutique', 'site']
   const MOTS_TARIF = ['prix', 'coût', 'cout', 'coûte', 'tarif', 'combien', 'cher', 'abonnement', 'devis', 'formule']

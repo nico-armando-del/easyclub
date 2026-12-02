@@ -1,12 +1,22 @@
 # Les articles et les guides du site actuel (dépôt easyclub, fichiers MDX), mis en page avec les composants du site v4.
 # On garde le texte tel quel, en écrivant « OnCluby » au lieu d'« OnClub ». Les composants d'estimation d'heures sont laissés de côté.
-import pathlib, re, html, json
+import pathlib, re, html, json, sys
+# En espagnol (--es) : les mêmes pages depuis src/content/es, écrites dans v4/src-es.
+ES = '--es' in sys.argv
 SRC = pathlib.Path(__file__).resolve().parent.parent / 'src' / 'content'
-OUT = pathlib.Path(__file__).parent / 'src'
+OUT = pathlib.Path(__file__).resolve().parent / ('src-es' if ES else 'src')
+if ES: SRC = SRC / 'es'; OUT.mkdir(exist_ok=True)
+MOTS = {
+    'fr': {'lecture': 'min de lecture', 'guide': 'Guide pratique', 'article': 'Article', 'retenir': 'À retenir', 'faq': 'Questions fréquentes', 'guides': 'Les guides', 'articles': 'Les articles',
+           'question': 'Une question sur votre club ?', 'montre': 'On vous montre OnCluby avec vos activités et vos tarifs.', 'demo': 'Demander une démo', 'lire': 'À lire aussi'},
+    'es': {'lecture': 'min de lectura', 'guide': 'Guía práctica', 'article': 'Artículo', 'retenir': 'Lo esencial', 'faq': 'Preguntas frecuentes', 'guides': 'Las guías', 'articles': 'Los artículos',
+           'question': '¿Una pregunta sobre tu club?', 'montre': 'Te enseñamos OnCluby con tus actividades y tus precios.', 'demo': 'Solicitar una demo', 'lire': 'Para seguir leyendo'},
+}['es' if ES else 'fr']
 PHOTOS = {'relancer-sans-se-facher': 'vie-telephone.jpg', 'convocations-du-week-end': 'vie-coach-filles.jpg', 'dossier-complet-avant-la-rentree': 'vie-classeurs.jpg',
           'du-papier-au-telephone': 'vie-inscription.jpg', 'garder-ses-benevoles': 'vie-benevole.jpg', 'cotisation-en-plusieurs-fois': 'vie-famille.jpg',
           'forum-des-associations': 'vie-parents.jpg', 'vendre-les-maillots-du-club': 'b-maillot-1.jpg', 'une-association-qui-respire': 'vie-tope.jpg',
           'soirees-du-tresorier': 'vie-tresorier.jpg'}
+if ES: PHOTOS['garder-ses-benevoles'] = 'vie-benevole-es.jpg'  # sans le mot français sur la veste
 LIENS_FONC = {'inscription-en-ligne': 'inscrire', 'pieces-justificatives': 'inscrire', 'seances-essai': 'inscrire', 'reinscriptions': 'inscrire', 'liste-attente': 'inscrire',
               'paiement-en-ligne': 'encaisser', 'relance-un-clic': 'encaisser', 'aides-deduites': 'encaisser', 'saison-suivante': 'organiser', 'espace-encadrant': 'organiser',
               'convocations': 'organiser', 'compo-du-match': 'organiser', 'messages-familles': 'communiquer', 'site-association': 'communiquer', 'assistant-cluby': 'communiquer',
@@ -53,7 +63,7 @@ def enligne(t):
         elif re.match(r'^/articles/([a-z-]+)', url): url = 'article-' + url.split('/')[2] + '.html'
         elif re.match(r'^/guides/([a-z-]+)', url): url = 'guide-' + url.split('/')[2] + '.html'
         elif url.startswith('/tarifs'): url = 'formules.html'
-        elif url.startswith('/'): url = 'https://oncluby.com' + url
+        elif url.startswith('/'): url = 'https://oncluby.com' + ('/es' if ES else '') + url
         return f'<a class="lien" href="{url}">{texte}</a>'
     return re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lien, t)
 
@@ -103,9 +113,9 @@ def corps(md):
     return '\n'.join(out)
 
 def titre_deux_tons(t):
-    for sep in [' : ', ', ', ' sans ', ' pour ']:
+    for sep in ([': ', ', ', ' sin ', ' para '] if ES else [' : ', ', ', ' sans ', ' pour ']):
         if sep in t:
-            a, b = t.split(sep, 1); lien = sep if sep.strip() in ('sans', 'pour') else sep.rstrip()
+            a, b = t.split(sep, 1); lien = sep if sep.strip() in ('sans', 'pour', 'sin', 'para') else sep.rstrip()
             return f'{html.escape(a)}{html.escape(lien)} <span class="second">{html.escape(b)}</span>'
     return html.escape(t)
 
@@ -113,17 +123,17 @@ def page(genre, slug, d, contenu, tous):
     titre = marque(d.get('titre') or d.get('nom') or slug)
     chapo = marque(d.get('chapo') or d.get('description') or '')
     photo = PHOTOS.get(slug)
-    meta = ' · '.join(x for x in [d.get('rubrique', ''), f"{d['lecture']} min de lecture" if d.get('lecture') else '', 'Guide pratique' if genre == 'guide' else 'Article'] if x)
+    meta = ' · '.join(x for x in [d.get('rubrique', ''), f"{d['lecture']} {MOTS['lecture']}" if d.get('lecture') else '', MOTS['guide'] if genre == 'guide' else MOTS['article']] if x)
     retenir = d.get('aRetenir') or []
-    bloc_retenir = ('<aside class="a-retenir apparait"><b>À retenir</b><ul class="coches">' + ''.join(f'<li>{html.escape(marque(x))}</li>' for x in retenir) + '</ul></aside>') if retenir else ''
+    bloc_retenir = ('<aside class="a-retenir apparait"><b>' + MOTS['retenir'] + '</b><ul class="coches">' + ''.join(f'<li>{html.escape(marque(x))}</li>' for x in retenir) + '</ul></aside>') if retenir else ''
     faq = d.get('faq') or []
-    bloc_faq = ('<section class="faq-art" aria-labelledby="titre-faq"><h2 id="titre-faq">Questions fréquentes</h2>' + ''.join(f'<details><summary>{html.escape(marque(q["question"]))}</summary><p>{html.escape(marque(q.get("reponse", "")))}</p></details>' for q in faq) + '</section>') if faq else ''
+    bloc_faq = ('<section class="faq-art" aria-labelledby="titre-faq"><h2 id="titre-faq">' + MOTS['faq'] + '</h2>' + ''.join(f'<details><summary>{html.escape(marque(q["question"]))}</summary><p>{html.escape(marque(q.get("reponse", "")))}</p></details>' for q in faq) + '</section>') if faq else ''
     lies = [s for s in (d.get('articles') or []) if s in tous][:3]
     if len(lies) < 3: lies += [s for s in tous if s != slug and s not in lies and tous[s][0] == genre][:3 - len(lies)]
     cartes = ''.join(f'<a class="carte-art" href="{tous[s][0]}-{s}.html"><span class="photo"><img src="img/{PHOTOS.get(s, "vie-classeurs.jpg")}" alt=""></span><h3>{html.escape(marque(tous[s][1]))}</h3></a>' for s in lies)
     couverture = f'<div class="couverture-art"><img src="img/{photo}" alt=""></div>' if photo else ''
     return f'''<!doctype html>
-<html lang="fr">
+<html lang="{'es' if ES else 'fr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -138,7 +148,7 @@ def page(genre, slug, d, contenu, tous):
 <main id="haut">
   <article class="article">
     <header class="tete-art cadre">
-      <a class="retour" href="ressources.html#{'guides' if genre == 'guide' else 'articles'}">← {'Les guides' if genre == 'guide' else 'Les articles'}</a>
+      <a class="retour" href="ressources.html#{'guides' if genre == 'guide' else 'articles'}">← {MOTS['guides'] if genre == 'guide' else MOTS['articles']}</a>
       <h1>{titre_deux_tons(titre)}</h1>
       <p class="chapeau">{html.escape(chapo)}</p>
       <p class="meta-art">{html.escape(meta)}</p>
@@ -150,11 +160,11 @@ def page(genre, slug, d, contenu, tous):
         {contenu}
         {bloc_faq}
       </div>
-      <aside class="cote-art"><div class="carte-cta"><img src="img/cluby.png" alt=""><b>Une question sur votre club ?</b><p>On vous montre OnCluby avec vos activités et vos tarifs.</p><a class="bouton plein petit" href="index.html#haut" data-contact>Demander une démo</a></div></aside>
+      <aside class="cote-art"><div class="carte-cta"><img src="img/cluby.png" alt=""><b>{MOTS["question"]}</b><p>{MOTS["montre"]}</p><a class="bouton plein petit" href="index.html#haut" data-contact>{MOTS["demo"]}</a></div></aside>
     </div>
   </article>
   <section aria-labelledby="titre-lies" style="padding-top:0">
-    <div class="cadre"><div class="outils-tete"><h2 id="titre-lies">À lire aussi</h2></div><div class="articles-g">{cartes}</div></div>
+    <div class="cadre"><div class="outils-tete"><h2 id="titre-lies">{MOTS["lire"]}</h2></div><div class="articles-g">{cartes}</div></div>
   </section>
 </main>
 {{{{PIED}}}}

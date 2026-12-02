@@ -2,7 +2,7 @@
   QUELLES PAGES EXISTENT EN ESPAGNOL, ET OÙ MÈNE UN LIEN.
 
   Une page espagnole existe si, et seulement si, son fichier existe :
-  - une page fixe : src/pages/es/<chemin>.astro (l'accueil : src/pages/es.astro) ;
+  - une page fixe : src/pages/es/<chemin>.astro, ou une page du site v4 (V4_ES plus bas) ;
   - une page de collection : src/content/es/<collection>/<slug>.mdx, publiée
     (pas `brouillon: true`) et dont la page française est publiée aussi.
   Rien d'autre à déclarer : ajouter le fichier suffit, et tous les liens du
@@ -25,18 +25,22 @@ export const BASE = {
 } as const
 export type Collection = keyof typeof BASE
 
-const PAGES_ES = import.meta.glob(['../pages/es.astro', '../pages/es/**/*.astro'], { query: '?raw', import: 'default' })
+const PAGES_ES = import.meta.glob(['../pages/es/**/*.astro'], { query: '?raw', import: 'default' })
 const CONTENUS_FR = import.meta.glob('../content/*/*.mdx', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 const CONTENUS_ES = import.meta.glob('../content/es/*/*.mdx', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
 const brouillon = (src: string) => /^brouillon:\s*true\s*$/m.test(src.split(/^---\s*$/m)[1] ?? '')
 
+/** Les pages espagnoles du site v4 (fichiers fabriqués par scripts/v4.py dans public/), par chemin français. */
+const V4_ES = ['/', '/fonctionnalites', '/tarifs', '/pour-qui', '/ressources']
+
 /** Les pages fixes espagnoles, par chemin FRANÇAIS (« / », « /tarifs »). */
-const FIXES_ES = new Set(
-  Object.keys(PAGES_ES)
+const FIXES_ES = new Set([
+  ...V4_ES,
+  ...Object.keys(PAGES_ES)
     .filter((k) => !k.includes('['))
-    .map((k) => (k === '../pages/es.astro' ? '/' : k.replace('../pages/es', '').replace(/\.astro$/, '').replace(/\/index$/, ''))),
-)
+    .map((k) => k.replace('../pages/es', '').replace(/\.astro$/, '').replace(/\/index$/, '')),
+])
 
 /** Les pages de collection espagnoles publiées, par chemin français (« /sport/football »). */
 const CONTENUS_ES_PUBLIES = new Set(

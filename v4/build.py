@@ -1,5 +1,8 @@
 # Assemble les pages du site v4 : en-tête, pied de page et icônes communs.
-import re, pathlib
+import re, pathlib, sys
+# python3 build.py       : le français (src/, pages écrites ici)
+# python3 build.py es    : l'espagnol (src-es/ fabriqué par es.py, pages écrites dans es/)
+ES = 'es' in sys.argv[1:]
 ICO = {
  'foot':'<circle cx="12" cy="12" r="9"/><path d="M12 7l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v4M15.5 9.5l4.6-1.5M14.2 13.5l2.8 4M9.8 13.5l-2.8 4M8.5 9.5L3.9 8"/>',
  'volley':'<circle cx="12" cy="12" r="9"/><path d="M12 3c-1 4 0 7 4 9.5M21 12c-4-.5-7 1-8.5 5M5 18.5c2.5-3 3-6.5 1.5-10.5"/>',
@@ -63,15 +66,21 @@ FONCS = [
  ('Vendre', [('Boutique en ligne',3),('Vente au comptoir',3)]),
  ('Piloter', [('Suivi des paiements',1),('Exports comptables',1),('Liste des licences',1),('Reprise des fichiers',1)]),
 ]
+INCLUS, NON = 'Inclus', 'Non inclus'
+if ES:
+    import textes_es
+    FONCS, INCLUS, NON = textes_es.FONCS, 'Incluido', 'No incluido'
 def comparatif():
     out = []
     for fam, fs in FONCS:
         out.append(f'<tr class="groupe"><th colspan="4" scope="rowgroup">{fam}</th></tr>')
         for nom, des in fs:
-            cases = ''.join(('<td class="col-forte">' if k == 2 else '<td>') + (ico('coche') + '<span class="sr">Inclus</span>' if k >= des else '<span class="non" aria-label="Non inclus"></span>') + '</td>' for k in (1, 2, 3))
+            cases = ''.join(('<td class="col-forte">' if k == 2 else '<td>') + (ico('coche') + f'<span class="sr">{INCLUS}</span>' if k >= des else f'<span class="non" aria-label="{NON}"></span>') + '</td>' for k in (1, 2, 3))
             out.append(f'<tr><th scope="row">{nom}</th>{cases}</tr>')
     return ''.join(out)
-src = pathlib.Path('src')
+src = pathlib.Path('src-es' if ES else 'src')
+sortie = pathlib.Path('es' if ES else '.')
+sortie.mkdir(exist_ok=True)
 communs = {n: (src/f'_{n}.html').read_text(encoding='utf-8') for n in ['entete','pied']}
 def rendre(t, page):
     t = t.replace('{{ENTETE}}', communs['entete']).replace('{{PIED}}', communs['pied'])
@@ -84,4 +93,4 @@ def rendre(t, page):
 for p in sorted(src.glob('*.html')):
     f = p.stem
     if not f.startswith('_'):
-        pathlib.Path(f'{f}.html').write_text(rendre(p.read_text(encoding='utf-8'), f), encoding='utf-8'); print('ok', f)
+        (sortie / f'{f}.html').write_text(rendre(p.read_text(encoding='utf-8'), f), encoding='utf-8'); print('ok', f)
