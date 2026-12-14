@@ -142,11 +142,12 @@
         '.mesure div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}' +
         '.mesure button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#0F3B27;color:#fff;font:inherit;font-size:15px;font-weight:500;cursor:pointer}' +
         '.mesure button:hover{background:#17503a}.mesure :focus-visible{outline:2.5px solid #087C43;outline-offset:3px}' +
-        '@media (max-width:560px){.mesure{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:18px}}@media print{.mesure{display:none}}'
+        '@media (max-width:560px){.mesure{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:18px}.mesure.dans-la-page{position:static;width:auto;margin:8px 16px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 0 0 1px rgb(16 23 20/.1)}}@media print{.mesure{display:none}}'
       document.head.appendChild(style)
     }
     carte = document.createElement('section')
-    carte.className = 'mesure'
+    // Sur téléphone, la page de démo tient dans l'écran : le bandeau y passe sous les choix, jamais dessus.
+    carte.className = document.querySelector('[data-demo]') ? 'mesure dans-la-page' : 'mesure'
     carte.setAttribute('aria-labelledby', 'mesure-titre')
     carte.innerHTML = '<h2 id="mesure-titre">' + T.titre + '</h2><p>' + T.texte + ' <a href="' + T.page + '">' + T.plus + '</a></p><div><button type="button">' + T.non + '</button><button type="button">' + T.oui + '</button></div>'
     var b = carte.querySelectorAll('button')
