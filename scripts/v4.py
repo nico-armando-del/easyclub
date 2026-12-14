@@ -103,6 +103,8 @@ for langue, fichier in (('fr', 'site.js'), ('es', 'site-es.js')):
     JS[langue] = (fichier, js)
 version = lambda s: hashlib.sha1(s.encode()).hexdigest()[:8]
 V_CSS = version(css)
+V_MESURE = version((PUB / 'js' / 'mesure.js').read_text(encoding='utf-8'))
+V_AIDE = version((PUB / 'js' / 'aide.js').read_text(encoding='utf-8'))
 
 
 def texte(s):
@@ -158,7 +160,7 @@ for langue, (dossier, PAGES) in LANGUES.items():
                       f'<link rel="preload" href="/polices/bricolage-grotesque-variable.woff2" as="font" type="font/woff2" crossorigin>\n'
                       f'<link rel="stylesheet" href="/v4/site.css?v={V_CSS}">')
         t = re.sub(r'(<meta name="viewport"[^>]*>)', lambda m: m.group(1) + '\n' + '\n'.join(elements) + '\n' + ld, t, count=1)
-        t = t.replace('<script src="site.js"></script>', f'<script src="/v4/{JS[langue][0]}?v={version(JS[langue][1])}"></script>')
+        t = t.replace('<script src="site.js"></script>', f'<script src="/v4/{JS[langue][0]}?v={version(JS[langue][1])}"></script>\n<script src="/js/mesure.js?v={V_MESURE}" defer></script>\n<script src="/js/aide.js?v={V_AIDE}" defer></script>')
 
         # fil d'Ariane visible sur les articles et les guides (celui des données structurées)
         if niveau2:
@@ -176,7 +178,7 @@ for langue, (dossier, PAGES) in LANGUES.items():
             t, n = re.subn(r'<article class="article">', '<article class="article" data-contenu>', t, count=1)
             assert n == 1, sortie
 
-        # liens : adresses propres, « Demander une démo » mène à /demo (la fenêtre s'ouvre par-dessus avec JS)
+        # liens : adresses propres, « Demander une démo » mène à /demo (le parcours en trois étapes)
         tete_html, corps = t.split('</head>', 1)
         corps = re.sub(r'<a ([^>]*?)href="[^"]*"([^>]*\bdata-contact\b[^>]*)>', r'<a \1href="' + demo + r'"\2>', corps)
         corps = re.sub(r'href="([^"]+)"', lambda m: f'href="{lien(m.group(1), ADRESSES)}"', corps)

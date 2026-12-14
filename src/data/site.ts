@@ -17,6 +17,8 @@ export const EMAIL = 'onclub.contact@gmail.com'
 export const INSTAGRAM = 'https://www.instagram.com/onclub.app/'
 export const WHATSAPP = '33645049227'
 export const WHATSAPP_AFFICHE = '+33 6 45 04 92 27'
+/** L'agenda des démos : trente minutes en visio. */
+export const CALENDLY = 'https://calendly.com/oncluby/30min'
 export const ACCROCHE = 'Votre club, tout en un.'
 
 /**

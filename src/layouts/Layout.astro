@@ -35,6 +35,8 @@ interface Props {
   langues?: boolean
   sansBoutonFixe?: boolean
   noindex?: boolean
+  /** Sans en-tête, pied de page ni bulle d'aide : le parcours de démo occupe tout l'écran. */
+  nu?: boolean
   /** Fond de la page : papier (défaut) ou blanc (pages éditoriales). L'en-tête prend le même. */
   fond?: 'papier' | 'blanc'
 }
@@ -42,7 +44,7 @@ interface Props {
 const {
   titre, description, chemin, fil, faq, article,
   image: imageDonnee, imageAlt: imageAltDonne,
-  sansBoutonFixe = false, noindex = false, fond = 'papier',
+  sansBoutonFixe = false, noindex = false, fond = 'papier', nu = false,
 } = Astro.props
 /*
   L'IMAGE DE PARTAGE. Chaque page a la sienne dans public/og/ (titre, photo,
@@ -168,15 +170,16 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <body data-fond={fond}>
 <Sprite />
 <a class="saut" href="#contenu">{t('Aller au contenu')}</a>
-<EnTete chemin={chemin} fond={fond} />
+{!nu && <EnTete chemin={chemin} fond={fond} />}
 <main id="contenu">
   <slot />
 </main>
-<PiedDePage chemin={chemin} />
-{!sansBoutonFixe && <BoutonDemoFixe />}
-<Consentement />
+{!nu && <PiedDePage chemin={chemin} />}
+{!nu && !sansBoutonFixe && <BoutonDemoFixe />}
+{!nu && <Consentement />}
 <script is:inline src="/js/site.js" defer></script>
-<script is:inline defer src="/_vercel/insights/script.js"></script>
+<script is:inline src="/js/mesure.js" defer></script>
+{!nu && <script is:inline src="/js/aide.js" defer></script>}
 <script>
   /*
     L'OBSERVATEUR PARTAGÉ (un seul pour toute la page, sans minuterie ni écouteur de défilement) :

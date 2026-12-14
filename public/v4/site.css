@@ -379,6 +379,7 @@ footer h3{font:500 13px var(--police);color:var(--doux);margin-bottom:12px;lette
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14.5px}
 footer a{text-decoration:none;color:var(--encre-2);transition:color .15s}
 footer a:hover{color:var(--encre)}
+footer li button{padding:0;border:0;background:none;color:var(--encre-2);cursor:pointer;text-align:left;transition:color .15s}footer li button:hover{color:var(--encre)}
 footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--trait);font-size:13.5px;color:var(--doux)}
 footer .langues-pied{display:flex;gap:14px}
 footer .langues-pied b{color:var(--encre);font-weight:600}footer .langues-pied a{color:inherit;text-decoration:none}footer .langues-pied a:hover{color:var(--encre)}
@@ -513,28 +514,8 @@ footer .langues-pied b{color:var(--encre);font-weight:600}footer .langues-pied a
 @media (max-width:900px){.outils-g{grid-template-columns:1fr}}
 .outils-g .carte-outil{flex:none;text-decoration:none;color:inherit}
 
-/* Demande de démo : un formulaire simple, puis on recontacte */
-.demande{border:0;padding:0;border-radius:30px;width:min(560px,calc(100% - 32px));max-height:calc(100svh - 32px);background:#fff;color:var(--encre);box-shadow:0 40px 100px -30px rgb(10 43 29/.5)}
-.demande::backdrop{background:rgb(16 23 20/.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.demande[open]{animation:monte-modale .4s var(--sortie)}
-@keyframes monte-modale{from{opacity:0;transform:translateY(16px) scale(.98)}}
-.formulaire{position:relative;padding:clamp(22px,4vw,36px);display:block}
-.etape-form,.merci{display:flex;flex-direction:column;gap:14px}
-.formulaire h2{font-size:clamp(26px,3vw,32px)}
-.fermer{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:0;background:var(--page);font-size:22px;line-height:1;cursor:pointer;transition:background .15s,transform .25s var(--ressort)}
-.fermer:hover{background:var(--page-2);transform:rotate(90deg)}
-.champs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.champs label{display:flex;flex-direction:column;gap:6px;font:600 13.5px var(--police);color:var(--encre-2)}
-.champs .large{grid-column:1/-1}
-.champs input,.champs select,.champs textarea{font:400 16px var(--police);color:var(--encre);background:var(--page);border:0;border-radius:14px;padding:12px 14px;outline:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s,background .2s;resize:vertical}
-.champs input:focus,.champs select:focus,.champs textarea:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--menthe)}
-.champs .invalide{box-shadow:inset 0 0 0 2px #E05252}
-.erreur-form{color:#A23A33;font-size:14px}
-.formulaire .bouton{align-self:flex-start}
-.merci{align-items:flex-start;padding-top:8px}.envois{display:flex;gap:10px;flex-wrap:wrap}.envois-chat{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.envois-chat .bouton{text-decoration:none}
-.rond-ok{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--menthe-fond);color:var(--vert);animation:entre .45s var(--ressort)}
-.rond-ok svg{width:26px;height:26px}
-@media (max-width:520px){.champs{grid-template-columns:1fr}}
+/* Chat Cluby : les deux liens proposés si l’envoi ne passe pas */
+.envois-chat{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.envois-chat .bouton{text-decoration:none}
 @media (max-width:640px){.comparatif table{min-width:0;font-size:13.5px}.comparatif td,.comparatif tbody th{padding:10px 6px}.comparatif thead th{padding:14px 6px;font-size:13px}.comparatif td{width:auto;font-size:12px}}
 
 .boutons-heros{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}

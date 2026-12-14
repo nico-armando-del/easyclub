@@ -96,6 +96,7 @@ const annee = new Date().getFullYear()
       <a href={lignes.conditions.href} hreflang={lignes.conditions.hreflang}>{t('Conditions')}{lignes.conditions.fr && <VersFr sr={SR_FR} />}</a>
       <a href={lignes.credits.href} hreflang={lignes.credits.hreflang}>{t('Crédits photos')}{lignes.credits.fr && <VersFr sr={SR_FR} />}</a>
       <button type="button" class="pied-cookies" data-consentement-ouvrir>{t('Cookies et localisation')}</button>
+      <button type="button" class="pied-cookies" data-mesure-ouvrir>{t('Mesure d’audience')}</button>
       <span class="pied-langues" role="group" aria-label={t('Langue')}>
         {langue === 'fr'
           ? <><span class="pied-langue-active" lang="fr" aria-current="true">Français</span><a href={paire.es ?? '/es'} hreflang="es" lang="es">Español</a></>

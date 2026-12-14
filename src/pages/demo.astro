@@ -1,264 +1,205 @@
 ---
 /*
-  LE PARCOURS DE DÉMO, EN CINQ ÉTAPES. Aucune base de données, rien n'est
-  stocké : les réponses ne vont que dans le message WhatsApp ou l'e-mail que
-  la personne envoie elle-même.
+  DEMANDER UNE DÉMO : trois étapes, une question par écran (demande de Nico, 14/12/2026,
+  sur le modèle du parcours de Planity).
 
-  Avec JavaScript (public/js/demo.js) : une étape à la fois, le temps calculé
-  à l'étape 4 (même calcul que le calculateur), les liens de l'étape 5
-  préremplis avec les réponses. Sans JavaScript : les cinq étapes sont
-  visibles d'un bloc, le formulaire s'envoie par e-mail (action mailto), et
-  les liens directs restent là.
+  1. Le type d'association. 2. Le nombre d'adhérents. 3. Un créneau dans Calendly, ou
+  « On me rappelle » : le nom, le club, un téléphone ou un e-mail. La demande part par
+  /api/demo et arrive dans notre boîte mail : la personne n'ouvre ni sa messagerie ni WhatsApp.
 
-  Paramètres d'adresse acceptés : ?type=musique (étape 1 préchoisie) et
-  ?offre=mini|pro|max (citée dans le message). Exemple : /demo?type=danse.
-
-  Mise en page (maquettes §B.7) : une seule carte, les barres d'étapes, le compteur
-  à l'étape 4, « Avant la démo » replié à côté. Les champs, les attributs data-* et
-  public/js/demo.js ne changent pas. La carte porte le même view-transition-name
-  que la case vide : on y arrive depuis l'appel final de chaque page.
+  Paramètres d'adresse : ?type=sport|danse|musique|theatre|langues|autre (étape 1 sautée),
+  ?offre=mini|pro|max (cité dans la demande), ?choix=rappel|creneau (droit à l'étape 3).
+  Sans JavaScript : le lien Calendly, WhatsApp et l'e-mail. Logique : public/js/demo.js.
 */
 import Layout from '../layouts/Layout.astro'
-import HerosCompact from '../components/HerosCompact.astro'
-import ProgressionEtapes from '../components/ProgressionEtapes.astro'
-import CompteurHeures from '../components/CompteurHeures.astro'
-import Calculateur from '../components/Calculateur.astro'
-import Repli from '../components/Repli.astro'
-import { TYPES_ASSOCIATION, CE_QUI_PESE, EMAIL, lienWhatsApp, MESSAGE_DEMO } from '../data/site'
-import VersFr from '../components/langue/VersFr.astro'
-import { catalogue } from '../lib/collections'
-import { ADHERENTS_REFERENCE, TOTAL } from '../data/temps'
-import { i18n, SR_FR } from '../i18n/ui'
-
-/* Une seule page pour les deux langues : /es/demo l'importe. Le message prérempli (public/js/demo.js)
-   prend ses mots dans data-textes, traduits ici par t(). */
-const { langue, t, lien, versFr } = i18n(Astro.url)
-const fonctions = await catalogue('fonctionnalites', langue)
-/* Ce qui pèse → les fonctionnalités qui y répondent (seulement celles qui existent). */
-const REPONSES: Record<string, string[]> = {
-  inscriptions: ['inscription-en-ligne', 'formulaire-sur-mesure', 'reinscriptions'],
-  paiements: ['paiement-en-ligne', 'suivi-des-paiements', 'aides-deduites'],
-  relances: ['relance-un-clic', 'suivi-des-paiements'],
-  pieces: ['pieces-justificatives'],
-  equipes: ['convocations', 'compo-du-match', 'espace-encadrant'],
-  boutique: ['boutique-en-ligne', 'vente-au-comptoir'],
-  site: ['site-association'],
-}
-const tuiles = Object.entries(REPONSES).flatMap(([cle, ids]) =>
-  ids.map((id) => fonctions.find((f) => f.id === id)).filter(Boolean).map((f) => ({ cle, f: f! })),
-)
-const vus = new Set<string>()
-const tuilesUniques = tuiles.filter((t) => (vus.has(t.f.id) ? false : (vus.add(t.f.id), true)))
-const cles = (id: string) => tuiles.filter((t) => t.f.id === id).map((t) => t.cle).join(' ')
-const fil = [{ nom: t('Demander une démo'), url: lien('/demo') }]
+import { EMAIL, CALENDLY, lienWhatsApp, MESSAGE_DEMO } from '../data/site'
+import { i18n } from '../i18n/ui'
+const { langue, t, lien } = i18n(Astro.url)
+const TYPES = [
+  { cles: 'sport', nom: t('Un club de sport') },
+  { cles: 'danse musique theatre', nom: t('Une école de danse, de musique ou de théâtre') },
+  { cles: 'langues autre', nom: t('Une autre association') },
+]
+const TAILLES = [t('Moins de 100'), t('De 100 à 300'), t('De 300 à 1 000'), t('Plus de 1 000')]
 const message = t(MESSAGE_DEMO)
-const sujet = t('Démo OnCluby')
-/* Les mots du message que demo.js écrit avec les réponses. */
 const textes = JSON.stringify({
-  bonjour: message,
-  association: t('Association : '), nonPrecise: t('non précisé'), ville: t('Ville : '),
-  adherents: t('Adhérents : environ '), pese: t('Ce qui pèse le plus : '),
-  temps: t('Temps rendu estimé par le site : ≈ {h} h par saison'), offre: t('Offre qui nous intéresse : '),
-  resume: t('Calcul pour {n} adhérents. Estimation, pas une promesse.'), sujet,
+  bonjour: message, sujet: t('Démo OnCluby'), association: t('Association : '), nom: t('Nom : '), contact: t('Pour me recontacter : '),
+  activite: t('Activité : '), adherents: t('Adhérents : '), etape: t('Étape {n} sur 3'),
+  manque: t('Il manque votre nom, votre club ou un moyen de vous joindre.'), contactFaux: t('Ce numéro ou cet e-mail semble incomplet.'), envoi: t('Envoi…'),
 })
-const L = (chemin: string) => ({ href: lien(chemin), fr: versFr(chemin) })
 ---
 <Layout
   titre={t('Demander une démo d’OnCluby pour votre association')}
-  description={t('Cinq questions pour préparer votre démo d’OnCluby : type d’association, nombre d’adhérents, ce qui pèse, le temps gagné, puis WhatsApp ou e-mail.')}
+  description={t('Réservez trente minutes en visio, ou laissez votre numéro et on vous rappelle. Trois questions pour voir OnCluby avec votre club en tête.')}
   chemin={lien('/demo')}
-  fil={fil}
-  sansBoutonFixe={true}
+  nu
 >
-  <HerosCompact
-    fil={fil}
-    surtitre={t('Demander une démo')}
-    titre={t('Votre démo, préparée en cinq questions')}
-    phrase={t('Dites-nous qui vous êtes et ce qui vous prend le plus de temps : la démo commence par là.')}
-  />
-
-  <div class="enveloppe section-parcours">
-    <form class="parcours" action={`mailto:${EMAIL}?subject=${encodeURIComponent(sujet)}`} method="post" enctype="text/plain" data-parcours data-textes={textes}>
-      <ProgressionEtapes etapes={[t('Votre association'), t('Adhérents'), t('Ce qui pèse'), t('Le temps gagné'), t('Réserver')]} actuelle={1} libelle={t('Les étapes')} data-etapes-fil />
-
-      <fieldset class="etape" data-etape="1" id="etape-1">
-        <legend><span class="etape-num">{t('Étape {n} sur 5', { n: 1 })}</span>{t('Quel type d’association ?')}</legend>
-        <div class="choix-grille">
-          {TYPES_ASSOCIATION.map((x, i) => (
-            <label class="choix"><input type="radio" name="type" value={t(x.nom)} data-type={x.cle} checked={i === 0}><span>{t(x.nom)}</span></label>
-          ))}
-        </div>
-        <div class="etape-nav"><button type="button" class="btn btn-encre" data-suivant>{t('Continuer')} <svg aria-hidden="true"><use href="#fleche"/></svg></button></div>
-      </fieldset>
-
-      <fieldset class="etape" data-etape="2" id="etape-2">
-        <legend><span class="etape-num">{t('Étape {n} sur 5', { n: 2 })}</span>{t('Combien d’adhérents ?')}</legend>
-        <p class="etape-aide">{t('Joueurs, élèves, adhérents : un ordre de grandeur suffit.')}</p>
-        <label class="champ-nombre"><span class="sr">{t('Nombre d’adhérents')}</span><input type="number" name="adherents" min="10" max="5000" step="1" value={ADHERENTS_REFERENCE} inputmode="numeric" data-adherents></label>
-        <div class="raccourcis" data-raccourcis hidden>
-          {[50, 100, 250, 500, 1000].map((n) => <button type="button" class="btn btn-contour btn-petit" data-n={n}>{n}</button>)}
-        </div>
-        <div class="etape-nav"><button type="button" class="retour" data-retour>{t('Étape précédente')}</button><button type="button" class="btn btn-encre" data-suivant>{t('Continuer')} <svg aria-hidden="true"><use href="#fleche"/></svg></button></div>
-      </fieldset>
-
-      <fieldset class="etape" data-etape="3" id="etape-3">
-        <legend><span class="etape-num">{t('Étape {n} sur 5', { n: 3 })}</span>{t('Qu’est-ce qui vous prend le plus de temps ?')}</legend>
-        <p class="etape-aide">{t('Cochez tout ce qui compte.')}</p>
-        <div class="choix-grille">
-          {CE_QUI_PESE.map((c) => (
-            <label class="choix"><input type="checkbox" name="pese" value={t(c.nom)} data-pese={c.cle}><span>{t(c.nom)}</span></label>
-          ))}
-        </div>
-        <div class="etape-nav"><button type="button" class="retour" data-retour>{t('Étape précédente')}</button><button type="button" class="btn btn-encre" data-suivant>{t('Continuer')} <svg aria-hidden="true"><use href="#fleche"/></svg></button></div>
-      </fieldset>
-
-      <fieldset class="etape" data-etape="4" id="etape-4">
-        <legend><span class="etape-num">{t('Étape {n} sur 5', { n: 4 })}</span>{t('Le temps que votre association gagnerait')}</legend>
-        <div class="compteur-boite" data-compteur-demo>
-          <CompteurHeures deMin={TOTAL.avantMin} aMin={TOTAL.apresMin} libelleAvant={t('d’administratif aujourd’hui, par saison')} libelleApres={t('d’administratif avec OnCluby, par saison')} declencheur="visible" />
-        </div>
-        <p class="etape-aide" data-resume-n>{t('Calcul pour {n} adhérents.', { n: ADHERENTS_REFERENCE })}</p>
-        <p class="etape-note">{t('Estimation OnCluby, pas une étude.')}</p>
-        <Repli titre={t('Le détail du calcul')}>
-          <Calculateur id="calc-demo" entree={false} grand />
-        </Repli>
-        <div class="reponses" data-reponses>
-          <p class="reponses-titre">{t('Ce qui répond à ce qui vous pèse')}</p>
-          <ul class="reponses-liste">
-            {tuilesUniques.map(({ f }) => (
-              <li data-pour={cles(f.id)}><a href={f.url} target="_blank" rel="noopener" hreflang={f.fr ? 'fr' : undefined}><b>{f.nom}{f.fr && <VersFr sr={SR_FR} />}</b><span>{f.ligne}</span></a></li>
-            ))}
-          </ul>
-        </div>
-        <div class="etape-nav"><button type="button" class="retour" data-retour>{t('Étape précédente')}</button><button type="button" class="btn btn-encre" data-suivant>{t('Continuer')} <svg aria-hidden="true"><use href="#fleche"/></svg></button></div>
-      </fieldset>
-
-      <fieldset class="etape" data-etape="5" id="etape-5">
-        <legend><span class="etape-num">{t('Étape {n} sur 5', { n: 5 })}</span>{t('Réserver ma démo')}</legend>
-        <p class="etape-aide">{t('Deux champs facultatifs, puis le moyen qui vous arrange. Le message est déjà écrit avec vos réponses : vous le relisez avant de l’envoyer.')}</p>
-        <div class="champs-fin">
-          <label class="champ"><span>{t('Nom de l’association')} <i>{t('(facultatif)')}</i></span><input type="text" name="association" maxlength="80" autocomplete="organization" data-asso></label>
-          <label class="champ"><span>{t('Ville')} <i>{t('(facultatif)')}</i></span><input type="text" name="ville" maxlength="60" autocomplete="address-level2" data-ville-champ data-ville></label>
-        </div>
-        <div class="reserver">
-          <a class="btn btn-encre" href={lienWhatsApp(message)} target="_blank" rel="noopener" data-lien-wa><svg aria-hidden="true"><use href="#wa"/></svg>{t('Réserver sur WhatsApp')}</a>
-          <a class="lien-fleche" href={`mailto:${EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(message)}`} data-lien-mail><svg aria-hidden="true"><use href="#courriel"/></svg>{t('Réserver par e-mail')}</a>
-          <button type="submit" class="btn btn-contour envoi-sansjs">{t('Envoyer mes réponses par e-mail')}</button>
-        </div>
-        <details class="apercu repli" data-apercu-boite>
-          <summary>{t('Voir le message')}</summary>
-          <pre data-apercu>{message}</pre>
-        </details>
-        <div class="etape-nav"><button type="button" class="retour" data-retour>{t('Étape précédente')}</button></div>
-      </fieldset>
-    </form>
-
-    <aside class="a-cote" aria-labelledby="t-ensuite">
-      <h2 id="t-ensuite">{t('Ce qui se passe ensuite')}</h2>
-      <ol>
-        <li>{t('Nous vous répondons pour fixer un moment.')}</li>
-        <li>{t('La démo se fait sur vos cas : vos cours ou vos équipes, vos tarifs, vos questions.')}</li>
-        <li>{t('Si vous y allez, l’association est en ligne en quinze jours, avec une pré-livraison au dixième jour.')}</li>
-      </ol>
-      <p class="a-cote-note">{t('Rien n’est enregistré sur ce site : vos réponses partent seulement dans le message que vous nous envoyez.')}</p>
-      <Repli titre={t('Avant la démo')}>
-        <ul class="avant">
-          {[['/tarifs', t('Les tarifs')], ['/temps-gagne', t('Le calcul du temps gagné')], ['/fonctionnalites', t('Les fonctionnalités')]].map(([c, nom]) => (
-            <li><a href={L(c).href} hreflang={L(c).fr ? 'fr' : undefined}>{nom}{L(c).fr && <VersFr sr={SR_FR} />}</a></li>
+  <div class="dm" data-demo data-textes={textes} data-calendly={CALENDLY}>
+    <section class="dm-gauche" aria-labelledby="dm-titre">
+      <a class="dm-marque" href={lien('/')}><img src="/v4/img/logo.svg" alt="" width="40" height="20">OnCluby</a>
+      <div class="dm-copie">
+        <h1 id="dm-titre">{t('Voyez OnCluby avec votre club en tête.')}</h1>
+        <ul>
+          {[t('Trente minutes en visio, sur vos questions'), t('Inscriptions, paiements et planning au même endroit'), t('Le tarif pour votre club, pendant l’échange')].map((x) => (
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>{x}</li>
           ))}
         </ul>
-      </Repli>
-      <p class="a-cote-membre">{t('Adhérent ou parent ?')} <a href={L('/recommander').href} hreflang={L('/recommander').fr ? 'fr' : undefined}>{t('Transmettre à mon club')}{L('/recommander').fr && <VersFr sr={SR_FR} />}</a></p>
-    </aside>
+      </div>
+      <div class="dm-photos" aria-hidden="true">
+        <img src="/v4/img/vie-coach-filles.jpg" alt="" width="900" height="900">
+        <img src="/v4/img/sport-danse.webp" alt="" width="640" height="427">
+        <img src="/v4/img/vie-benevole.jpg" alt="" width="800" height="799">
+      </div>
+    </section>
+
+    <section class="dm-droite" aria-label={t('Demander une démo')}>
+      <div class="dm-cadre">
+        <div class="dm-avance" data-avance role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label={t('Étape {n} sur 3', { n: 1 })}><i class="ici"></i><i></i><i></i></div>
+
+        <div class="dm-vue" data-vue="type">
+          <h2 tabindex="-1">{t('Quelle association voulez-vous équiper ?')}</h2>
+          <div class="dm-choix">
+            {TYPES.map((x) => <button type="button" data-type={x.cles} data-valeur={x.nom}>{x.nom}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>)}
+          </div>
+          <p class="dm-autre">{t('Vous êtes parent ou adhérent ?')} <a href={lien('/recommander')}>{t('Parlez-en à votre club')}</a></p>
+        </div>
+
+        <div class="dm-vue" data-vue="taille" hidden>
+          <h2 tabindex="-1">{t('Combien d’adhérents ?')}</h2>
+          <div class="dm-choix dm-deux">
+            {TAILLES.map((x) => <button type="button" data-taille={x}>{x}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>)}
+          </div>
+        </div>
+
+        <div class="dm-vue" data-vue="moyen" hidden>
+          <h2 tabindex="-1">{t('On se parle comment ?')}</h2>
+          <div class="dm-choix">
+            <button type="button" data-moyen="creneau"><span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>{t('Je choisis un créneau')}</b><small>{t('Trente minutes en visio, au moment qui vous arrange')}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+            <button type="button" data-moyen="rappel"><span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 4 6.2 2.5 2.5 0 0 1 6.5 3.5z"/></svg></span><span><b>{t('On me rappelle')}</b><small>{t('Je laisse mon numéro ou mon e-mail')}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="dm-vue dm-large" data-vue="creneau" hidden>
+          <h2 tabindex="-1">{t('Choisissez votre créneau')}</h2>
+          <div class="dm-agenda" data-agenda></div>
+          <p class="dm-autre"><a href={CALENDLY} target="_blank" rel="noopener" data-agenda-lien>{t('Ouvrir l’agenda dans un nouvel onglet')}</a></p>
+        </div>
+
+        <form class="dm-vue" data-vue="rappel" novalidate hidden>
+          <h2 tabindex="-1">{t('À qui avons-nous affaire ?')}</h2>
+          <div class="dm-champs">
+            <label>{t('Votre prénom et votre nom')}<input name="nom" maxlength="80" autocomplete="name" required></label>
+            <label>{t('Nom du club ou de l’association')}<input name="club" maxlength="100" autocomplete="organization" required></label>
+            <label>{t('Téléphone ou e-mail')}<input name="contact" maxlength="120" autocomplete="tel" required></label>
+            <label class="dm-piege" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <p class="dm-erreur" role="alert" data-erreur hidden></p>
+          <button class="dm-envoi" type="submit">{t('Être rappelé')}</button>
+          <p class="dm-note">{t('Vos réponses servent seulement à vous recontacter.')} <a href={lien('/confidentialite')}>{t('Confidentialité')}</a></p>
+        </form>
+
+        <div class="dm-vue" data-vue="merci" hidden>
+          <span class="dm-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <h2 tabindex="-1">{t('C’est noté, merci.')}</h2>
+          <p class="dm-texte">{t('Votre demande est arrivée chez nous. On vous recontacte pour fixer la démo.')}</p>
+          <a class="dm-envoi" href={lien('/')}>{t('Revenir au site')}</a>
+        </div>
+
+        <div class="dm-vue" data-vue="secours" hidden>
+          <h2 tabindex="-1">{t('L’envoi n’est pas passé.')}</h2>
+          <p class="dm-texte">{t('Vos réponses ne sont pas perdues : envoyez-les-nous par WhatsApp ou par e-mail, le message est déjà écrit.')}</p>
+          <div class="dm-boutons"><a class="dm-envoi" data-envoi="whatsapp" href={lienWhatsApp(message)} target="_blank" rel="noopener">WhatsApp</a><a class="dm-envoi dm-clair" data-envoi="email" href={`mailto:${EMAIL}`}>{t('E-mail')}</a></div>
+        </div>
+
+        <noscript><p class="dm-texte"><a href={CALENDLY}>{t('Je choisis un créneau')}</a> · <a href={lienWhatsApp(message)}>WhatsApp</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></noscript>
+        <button class="dm-retour" type="button" data-retour hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>{t('Retour')}</button>
+      </div>
+      <p class="dm-bas"><a href={lien('/fonctionnalites')}>{t('Fonctionnalités')}</a><a href={lien('/tarifs')}>{t('Formules')}</a><a href={lien('/mentions-legales')}>{t('Mentions légales')}</a><a href={lien('/confidentialite')}>{t('Confidentialité')}</a><button type="button" data-mesure-ouvrir>{t('Mesure d’audience')}</button></p>
+    </section>
   </div>
   <script is:inline defer src="/js/demo.js"></script>
 </Layout>
 
-<script>
-  /*
-    Étape 4 : le compteur suit le calcul que demo.js fait faire au calculateur
-    (« ≈ 66 h » → « ≈ 5 h » pour 250 adhérents). Rien d'autre ne change dans le parcours.
-  */
-  const boite = document.querySelector<HTMLElement>('[data-compteur-demo]')
-  const calc = document.getElementById('calc-demo')
-  const cpt = boite?.querySelector<HTMLElement>('[data-cpt]')
-  const avant = calc?.querySelector('[data-calc-avant]')
-  const apres = calc?.querySelector('[data-calc-apres]')
-  if (boite && cpt && avant && apres) {
-    const nombre = (t: string | null) => parseFloat((t || '').replace(/[^0-9,.]/g, '').replace(',', '.')) || 0
-    const suit = () => {
-      const a = (avant.textContent || '').replace('≈', '').trim()
-      const b = (apres.textContent || '').trim()
-      const val = cpt.querySelector<HTMLElement>('.cpt-val')
-      const span = val?.querySelector('span')
-      if (!val || !span || (val.dataset.avant === a && span.textContent === b)) return
-      val.dataset.avant = a
-      span.textContent = b
-      const r = Math.max(0.02, Math.min(1, nombre(b) / (nombre(a) || 1)))
-      cpt.style.setProperty('--ratio', r.toFixed(3))
-      if (cpt.classList.contains('cpt-joue')) { cpt.classList.remove('cpt-joue'); void cpt.offsetWidth; cpt.classList.add('cpt-joue') }
-    }
-    new MutationObserver(suit).observe(apres, { childList: true, characterData: true, subtree: true })
-  }
-</script>
+<style is:global>
+@font-face{font-family:"Bricolage Variable";src:url("/polices/bricolage-grotesque-variable.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+body:has(.dm){background:#EFF1EC;font-family:"Bricolage Variable",ui-sans-serif,system-ui,sans-serif}
+.dm{--vert:#087C43;--foret:#0F3B27;--encre:#101714;--doux:#5F6A64;--trait:#D8DED7;min-height:100svh;display:grid;grid-template-rows:auto 1fr;color:var(--encre);font-size:17px;line-height:1.5}
+.dm *{box-sizing:border-box}
+.dm [hidden]{display:none!important}
+.dm svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dm :is(h1,h2,p,ul){margin:0}
+.dm :is(h1,h2){font-family:inherit;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+.dm a{color:inherit;text-underline-offset:4px}
+.dm button{font:inherit;color:inherit;cursor:pointer}
+.dm :focus-visible{outline:2.5px solid var(--vert);outline-offset:3px;border-radius:12px}
+.dm h2:focus{outline:none}
 
-<style>
-.section-parcours{display:grid;gap:var(--e-7);padding-block:0 var(--section)}
-@media (min-width:1040px){.section-parcours{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--col-gap);align-items:start}.parcours{grid-column:1 / span 8}.a-cote{grid-column:9 / span 4}}
-.parcours{display:grid;gap:var(--e-5);min-width:0;background:var(--blanc);border-radius:var(--r-xl);box-shadow:var(--ombre-carte);padding:var(--e-5) 20px;view-transition-name:case-vide}
-@media (min-width:760px){.parcours{padding:var(--e-7)}}
-.etape legend:focus{outline:none}
-.etape{border:0;padding:0;margin:0;min-width:0}
-:global(.js) .etape:not(.active):not([data-etape="1"]),:global(.js) .parcours:has(.etape.active) .etape[data-etape="1"]:not(.active){display:none} /* l’étape 1 visible dès le premier affichage : pas de décalage quand le script démarre */
-:global(html:not(.js)) .etape+.etape{border-top:1px solid var(--trait);padding-top:var(--e-6)}
-.etape legend{float:left;width:100%;padding:0;font:700 clamp(1.5rem,1.2rem + 1vw,1.75rem)/1.15 var(--f-titre);margin-bottom:20px}
-.etape legend+*{clear:both}
-.etape-num{display:block;font:700 var(--t-micro)/1.3 var(--f-texte);letter-spacing:.06em;text-transform:uppercase;color:var(--sapin);margin-bottom:8px}
-.etape-aide{color:var(--gris);margin-bottom:18px;max-width:var(--lecture)}
-.choix-grille{display:grid;gap:10px}
-@media (min-width:600px){.choix-grille{grid-template-columns:1fr 1fr}}
-.choix{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:2px solid var(--trait);border-radius:14px;cursor:pointer;font-weight:600;background:var(--papier)}
-.choix:has(input:checked){border-color:var(--encre);background:var(--menthe-pale)}
-.choix input{width:22px;height:22px;accent-color:var(--sapin);flex:none;margin:0}
-.champ-nombre input{width:100%;max-width:240px;min-height:64px;border:2px solid var(--encre);border-radius:14px;padding:0 18px;font:800 2rem var(--f-titre);background:var(--papier);color:var(--encre)}
-.raccourcis{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.raccourcis[hidden]{display:none}
-:global(.js) .raccourcis{display:flex}
-.etape-nav{display:none;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
-:global(.js) .etape-nav{display:flex}
-.etape-nav [data-suivant]{margin-left:auto}
-.retour{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:var(--encre);font:600 1rem/1.2 var(--f-texte);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.compteur-boite{--cpt-piste:var(--papier-2);--cpt-taille:clamp(3.5rem,2.4rem + 4vw,5.5rem);padding:var(--e-5);border-radius:var(--r-l);background:var(--papier);margin-bottom:var(--e-4)}
-.compteur-boite :global(.cpt-barre){max-width:360px}
-.etape-note{margin:-8px 0 16px;font-size:var(--t-petit);color:var(--gris)}
-.etape :global(.calculateur){border:0;box-shadow:none;padding:0;background:transparent}
-.etape :global(.repli){max-width:none}
-.reponses{margin-top:28px}
-.reponses-titre{font:700 1.125rem/1.3 var(--f-titre)}
-.reponses-liste{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
-@media (min-width:700px){.reponses-liste{grid-template-columns:1fr 1fr}}
-.reponses-liste li[hidden]{display:none}
-.reponses-liste a{display:grid;gap:2px;padding:14px 16px;background:var(--papier);border-radius:var(--r-s);text-decoration:none;min-height:44px}
-.reponses-liste b{font:700 1.0625rem/1.25 var(--f-titre)}
-.reponses-liste span{font-size:.9375rem;color:var(--gris)}
-.champs-fin{display:grid;gap:16px}
-@media (min-width:700px){.champs-fin{grid-template-columns:1fr 1fr}}
-.champ span{display:block;font-weight:700;margin-bottom:6px}
-.champ i{font-style:normal;font-weight:500;color:var(--gris)}
-.champ input{width:100%;min-height:52px;border:2px solid var(--encre);border-radius:12px;padding:0 14px;font:500 1.0625rem var(--f-texte);background:var(--papier);color:var(--encre)}
-.champ input:focus,.champ-nombre input:focus{outline:none;box-shadow:0 0 0 3px var(--menthe)}
-.reserver{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
-@media (max-width:599px){.reserver .btn{width:100%}}
-:global(.js) .envoi-sansjs{display:none}
-.apercu{margin-top:18px}
-.apercu pre{white-space:pre-wrap;font:500 .9375rem/1.5 var(--f-texte);background:var(--papier);border-radius:var(--r-s);padding:16px;margin:8px 0 0}
-.a-cote{padding:var(--e-2) 0 0}
-@media (min-width:1040px){.a-cote{position:sticky;top:calc(var(--entete-h) + 24px);padding:var(--e-5) 0 0 var(--e-2)}}
-.a-cote h2{font-size:1.5rem}
-.a-cote ol{margin:16px 0 20px;padding-left:1.2em;display:grid;gap:10px}
-.a-cote-note{font-size:var(--t-petit);color:var(--gris);margin-bottom:var(--e-5)}
-.avant{list-style:none;padding:0;margin:0}
-.avant a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.a-cote-membre{margin-top:var(--e-5);font-size:var(--t-petit)}
-.a-cote-membre a{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.dm-gauche{background:var(--foret);color:#fff;padding:24px max(24px,env(safe-area-inset-left)) 32px;display:flex;flex-direction:column;gap:24px;overflow:hidden}
+.dm-marque{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;font-weight:700;font-size:21px;text-decoration:none;letter-spacing:-.02em}
+.dm-gauche :focus-visible{outline-color:#5DE88F}
+.dm-copie{display:flex;flex-direction:column;gap:24px}
+.dm-copie h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05;max-width:13ch}
+.dm-copie ul{list-style:none;padding:0;display:none;flex-direction:column;gap:14px;color:rgb(255 255 255/.8)}
+.dm-copie li{display:flex;gap:12px;align-items:flex-start}
+.dm-copie li svg{color:#5DE88F;margin-top:2px}
+.dm-photos{display:none}
+
+.dm-droite{display:flex;flex-direction:column;padding:32px 24px 20px;min-width:0}
+.dm-cadre{width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:32px;flex:1}
+.dm-cadre:has([data-vue="creneau"]:not([hidden])){max-width:760px}
+.dm-avance{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dm-avance i{height:5px;border-radius:9px;background:var(--trait);transition:background .3s}
+.dm-avance i.ici{background:var(--foret)}
+.dm-vue{display:flex;flex-direction:column;gap:24px;animation:dm-entre .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes dm-entre{from{opacity:0;transform:translateX(16px)}}
+.dm-vue h2{font-size:clamp(26px,3vw,34px);line-height:1.15}
+.dm-choix{display:grid;gap:14px}
+.dm-choix button{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:16px 22px;text-align:left;background:#fff;border:1.5px solid var(--trait);border-radius:20px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.dm-choix button>svg:last-child{margin-left:auto;color:var(--vert);transition:transform .2s}
+.dm-choix button:hover{border-color:var(--vert);box-shadow:0 14px 30px -20px rgb(15 59 39/.5)}
+.dm-choix button:hover>svg:last-child{transform:translateX(4px)}
+.dm-choix button:active{transform:scale(.99)}
+.dm-choix b{display:block;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.dm-choix small{display:block;font-size:15px;color:var(--doux);line-height:1.4}
+.dm-ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:#E6F8EB;color:var(--vert)}
+.dm-autre,.dm-note{color:var(--doux);font-size:15px}
+.dm-autre{text-align:center}
+.dm-agenda{border-radius:20px;overflow:hidden;background:#fff;border:1.5px solid var(--trait)}
+.dm-agenda iframe{display:block;width:100%;height:1040px;border:0}
+.dm-champs{display:grid;gap:18px;position:relative}
+.dm-champs label{display:grid;gap:8px;font-weight:500;font-size:15.5px}
+.dm-champs input{width:100%;min-height:56px;padding:0 18px;border:1.5px solid var(--trait);border-radius:16px;background:#fff;color:inherit;font:400 17px/1.2 inherit;font-family:inherit;font-size:17px}
+.dm-champs input:focus{outline:none;border-color:var(--vert);box-shadow:0 0 0 3px rgb(32 199 107/.22)}
+.dm-champs input[aria-invalid="true"]{border-color:#C23B32}
+.dm-champs .dm-piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.dm-erreur{color:#A23A33;font-size:15px}
+.dm-envoi{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--foret);font-weight:600;text-decoration:none;align-self:flex-start;transition:background .15s}
+.dm .dm-envoi{color:#fff}
+.dm .dm-envoi.dm-clair{background:#fff;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--trait)}
+.dm-envoi:hover{background:#17503a}
+.dm-envoi[disabled]{opacity:.6;cursor:progress}
+.dm-texte{color:var(--doux);max-width:46ch}
+.dm-boutons{display:flex;flex-wrap:wrap;gap:12px}
+.dm-ok{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#E6F8EB;color:var(--vert)}
+.dm-ok svg{width:30px;height:30px}
+.dm-retour{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;padding:0;background:none;border:0;color:var(--doux);font-size:15.5px}
+.dm-retour svg{width:18px;height:18px}
+.dm-retour:hover{color:var(--encre)}
+.dm-bas{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin-top:40px!important;font-size:14px;color:var(--doux)}
+.dm-bas :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;text-decoration:none;color:inherit}
+.dm-bas :is(a,button):hover{color:var(--encre);text-decoration:underline}
+@media (min-width:700px){.dm-deux{grid-template-columns:1fr 1fr}.dm-agenda iframe{height:980px}}
+@media (min-width:980px){
+  .dm{grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:auto}
+  .dm-gauche{position:sticky;top:0;height:100svh;padding:32px clamp(32px,4.4vw,72px) 0;gap:clamp(24px,5svh,56px)}
+  .dm-copie ul{display:flex}
+  .dm-photos{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:16px;flex:1;min-height:0;max-height:440px;max-width:520px;margin-top:auto}
+  .dm-photos img{width:100%;height:100%;min-height:0;object-fit:cover}
+  .dm-photos img:nth-child(1){grid-row:1 / span 2;border-radius:999px 999px 0 0;object-position:50% 30%}
+  .dm-photos img:nth-child(2){border-radius:28px 999px 999px 28px}
+  .dm-photos img:nth-child(3){border-radius:28px 28px 0 0;object-position:50% 30%}
+  .dm-droite{padding:clamp(40px,12svh,132px) clamp(32px,5vw,88px) 20px}
+}
+@media (min-width:980px) and (max-height:640px){.dm-photos{display:none}}
+@media (prefers-reduced-motion:reduce){.dm *{animation:none!important;transition:none!important}}
 </style>

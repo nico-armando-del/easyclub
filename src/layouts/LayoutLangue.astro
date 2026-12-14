@@ -183,6 +183,7 @@ const annee = new Date().getFullYear()
       <a href="/confidentialite" hreflang="fr">{l.pied.confidentialite}<VersFr sr={l.versFrSr} /></a>
       <a href="/conditions" hreflang="fr">{l.pied.conditions}<VersFr sr={l.versFrSr} /></a>
       <button type="button" class="pied-cookies" data-consentement-ouvrir>{l.pied.cookies}</button>
+      <button type="button" class="pied-cookies" data-mesure-ouvrir>{l.pied.mesure}</button>
       {LANGUES.filter((x) => x.code !== langue).map((x) => <a href={x.href} hreflang={x.code} lang={x.code}>{x.nom}</a>)}
     </div>
   </div>
@@ -206,7 +207,7 @@ const annee = new Date().getFullYear()
 </section>
 
 <script is:inline src="/js/site.js" defer></script>
-<script is:inline defer src="/_vercel/insights/script.js"></script>
+<script is:inline src="/js/mesure.js" defer></script>
 <script is:inline>
 /* L'observateur partagé, comme dans Layout.astro : [data-vu] reçoit .vu une fois (35 %), [data-champ] .hors-champ hors de l'écran.
    Le bouton de démo fixe se cache tant que le héros ou un bloc [data-sans-bouton-fixe] est à l'écran. */

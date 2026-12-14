@@ -200,41 +200,17 @@
     champAz.addEventListener('input', filtrer); filtrer()
   }
 
-  /* Demander une démo : un formulaire simple, puis la personne envoie elle-même sa demande par WhatsApp
-     ou par e-mail (rien n'est stocké sur le site, comme la page /demo). L'équipe recontacte ensuite. */
+  /* Les demandes de démo prises par le chat partent par /api/demo, droit dans notre boîte mail.
+     Si l'envoi échoue, WhatsApp ou l'e-mail déjà remplis : aucune demande perdue. */
   const ecrireDemande = (c) => ['Bonjour, je voudrais une démo d’OnCluby pour notre association.',
-    c.club && ('Association : ' + c.club), (c.prenom || c.nom) && ('Nom : ' + [c.prenom, c.nom].filter(Boolean).join(' ').replace(/^(\S+) \1 /, '$1 ')),
+    c.club && ('Association : ' + c.club), c.nom && ('Nom : ' + c.nom),
     c.role && ('Rôle : ' + c.role), c.coordonnees && ('Pour me recontacter : ' + c.coordonnees), c.message && ('Message : ' + c.message)].filter(Boolean).join('\n')
   const lienWhatsApp = (m) => 'https://wa.me/33645049227?text=' + encodeURIComponent(m)
   const lienEmail = (m) => 'mailto:onclub.contact@gmail.com?subject=' + encodeURIComponent('Démo OnCluby') + '&body=' + encodeURIComponent(m)
-  const dlg = $('#demande-demo')
-  const ouvrirDemande = (e) => {
-    if (e) e.preventDefault()
-    if (!dlg) return
-    const f = $('#formulaire-demo')
-    f.reset(); $('.etape-form', f).hidden = false; $('.merci', f).hidden = true; $('.erreur-form', f).hidden = true
-    $$('.invalide', f).forEach((x) => x.classList.remove('invalide'))
-    dlg.showModal(); setTimeout(() => $('input[name=prenom]', f).focus(), 50)
-  }
-  if (dlg) {
-    const f = $('#formulaire-demo')
-    $$('[data-fermer]', dlg).forEach((b) => b.addEventListener('click', () => dlg.close()))
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
-    f.addEventListener('submit', (e) => {
-      e.preventDefault()
-      let ok = true
-      $$('[required]', f).forEach((c) => { const vide = !c.value.trim(); c.classList.toggle('invalide', vide); if (vide) ok = false })
-      $('.erreur-form', f).hidden = ok
-      if (!ok) { $('.invalide', f).focus(); return }
-      const v = (n) => (f.elements[n] ? f.elements[n].value.trim() : '')
-      const message = ecrireDemande({ prenom: v('prenom'), nom: v('nom'), club: v('club'), role: v('poste'), coordonnees: v('contact'), message: v('message') })
-      $('[data-envoi=whatsapp]', f).href = lienWhatsApp(message)
-      $('[data-envoi=email]', f).href = lienEmail(message)
-      $('.etape-form', f).hidden = true; $('.merci', f).hidden = false
-    })
-    $$('.champs [required]', f).forEach((c) => c.addEventListener('input', () => c.classList.remove('invalide')))
-  }
-  $$('[data-contact]').forEach((a) => a.addEventListener('click', ouvrirDemande))
+  const envoyerDemande = (c) => fetch('/api/demo', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ nom: c.nom, club: c.club, role: c.role, contact: c.coordonnees, message: c.message, langue: document.documentElement.lang, origine: 'chat' }),
+  }).then((r) => r.ok, () => false)
 
   /* ---------- Le chat Cluby (accueil) ----------
      Réponses écrites à l'avance, ce n'est pas une IA : chaque phrase dit ce que la plateforme fait déjà. */
@@ -288,7 +264,7 @@
   async function parler(i) {
     etape = 'libre'
     await elle(SUJETS[i].dit, { image: ECRANS[i] })
-    relance('Le plus parlant, c’est de vous le montrer sur votre club, en vingt minutes. <b>On vous rappelle pour caler la démo ?</b>')
+    relance('Le plus parlant, c’est de vous le montrer sur votre club, en trente minutes. <b>On vous rappelle pour caler la démo ?</b>')
   }
   function tarif() { etape = 'libre'; relance('Le tarif dépend de votre club et de la formule : Mini, Pro ou Pro Max IA. <b>Pour vous le donner, on vous rappelle ?</b> Il me faut juste quelques informations.') }
   function commencerContact() { etape = 'nom'; elle('Avec plaisir. <b>Votre prénom et votre nom ?</b>'); champ.placeholder = 'Prénom et nom'; champ.focus({ preventScroll: true }) }
@@ -298,10 +274,21 @@
     elle(`Noté pour ${echapper(contact.club)}. <b>Quel est votre rôle au club ?</b>`, { choix: ROLES.map((r) => [r, () => { contact.role = r; demanderCoordonnees() }]) })
   }
   function demanderCoordonnees() { etape = 'coordonnees'; elle('Dernière chose : <b>un e-mail ou un numéro de téléphone</b> pour vous rappeler ?'); champ.placeholder = 'E-mail ou téléphone'; champ.focus({ preventScroll: true }) }
-  function conclure() {
+  const secours = () => {
+    const m = ecrireDemande(contact)
+    return `<span class="envois-chat"><a class="bouton plein petit" href="${lienWhatsApp(m)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a><a class="bouton clair petit" href="${lienEmail(m)}">Envoyer par e-mail</a></span>`
+  }
+  async function conclure() {
     etape = 'fini'; champ.placeholder = 'Ajouter un mot à votre demande ? (facultatif)'
-    const m = ecrireDemande({ prenom: '', nom: contact.nom, club: contact.club, role: contact.role, coordonnees: contact.coordonnees })
-    elle(`Merci ${echapper(contact.prenom)}. Votre demande pour <b>${echapper(contact.club)}</b> est prête : envoyez-la-nous d’un geste, et l’équipe OnCluby vous recontacte pour fixer la démo.<span class="envois-chat"><a class="bouton plein petit" href="${lienWhatsApp(m)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a><a class="bouton clair petit" href="${lienEmail(m)}">Envoyer par e-mail</a></span>`)
+    const ok = await envoyerDemande(contact)
+    if (ok && window.onclubyMesure) window.onclubyMesure('generate_lead', { method: 'rappel', origine: 'chat' })
+    elle(ok ? `Merci ${echapper(contact.prenom)}. Votre demande pour <b>${echapper(contact.club)}</b> est arrivée chez nous : on vous recontacte pour fixer la démo.`
+      : `Merci ${echapper(contact.prenom)}. L’envoi n’est pas passé, mais votre message est déjà écrit :${secours()}`)
+  }
+  async function ajouterUnMot(texte) {
+    contact.message = texte.slice(0, 500)
+    const ok = await envoyerDemande(contact)
+    elle(ok ? 'C’est ajouté à votre demande.' : `L’envoi n’est pas passé, mais votre message est déjà écrit :${secours()}`)
   }
   function comprendre(texte) {
     const t = texte.toLowerCase()
@@ -313,7 +300,7 @@
       if (!ok) { elle('Je n’ai pas reconnu un e-mail ou un numéro. Vous pouvez réessayer ?'); return }
       contact.coordonnees = texte.trim().slice(0, 80); conclure(); return
     }
-    if (etape === 'fini') { contact.message = texte.slice(0, 500); const m = ecrireDemande({ prenom: '', nom: contact.nom, club: contact.club, role: contact.role, coordonnees: contact.coordonnees, message: contact.message }); elle(`C’est ajouté à votre demande.<span class="envois-chat"><a class="bouton plein petit" href="${lienWhatsApp(m)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a><a class="bouton clair petit" href="${lienEmail(m)}">Envoyer par e-mail</a></span>`); return }
+    if (etape === 'fini') { ajouterUnMot(texte); return }
     if (MOTS_TARIF.some((m) => t.includes(m))) { tarif(); return }
     if (MOTS_CONTACT.some((m) => t.includes(m))) { commencerContact(); return }
     const i = SUJETS.findIndex((s) => s.mots.some((m) => t.includes(m)))

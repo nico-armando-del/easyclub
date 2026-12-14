@@ -33,7 +33,7 @@
 <meta name="twitter:image:alt" content="Guides et ressources pour gérer une association | OnCluby">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://oncluby.com/#organisation", "name": "OnCluby", "url": "https://oncluby.com/", "logo": {"@type": "ImageObject", "url": "https://oncluby.com/img/logo-512.png", "width": 512, "height": 512}, "email": "onclub.contact@gmail.com", "description": "Plateforme française pour les associations qui inscrivent des adhérents : inscriptions en ligne, cotisations, relances, saisons, site et boutique.", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": "onclub.contact@gmail.com", "availableLanguage": ["fr"]}, "sameAs": ["https://www.instagram.com/onclub.app/"]}, {"@type": "WebSite", "@id": "https://oncluby.com/#site", "url": "https://oncluby.com/", "name": "OnCluby", "inLanguage": ["fr-FR", "es-ES", "en"], "publisher": {"@id": "https://oncluby.com/#organisation"}}, {"@type": "SoftwareApplication", "@id": "https://oncluby.com/#application", "name": "OnCluby", "url": "https://oncluby.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "publisher": {"@id": "https://oncluby.com/#organisation"}, "description": "Plateforme française pour les associations qui inscrivent des adhérents : inscriptions en ligne, cotisations, relances, saisons, site et boutique."}, {"@type": "WebPage", "@id": "https://oncluby.com/ressources#page", "url": "https://oncluby.com/ressources", "name": "Guides et ressources pour gérer une association | OnCluby", "description": "Guides pratiques, articles et comparatifs pour les bénévoles d’association : cotisations, aides, inscriptions, rentrée. Sans jargon, avec les sources.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://oncluby.com/#site"}, "about": {"@id": "https://oncluby.com/#organisation"}, "breadcrumb": {"@id": "https://oncluby.com/ressources#fil"}}]}</script>
 <link rel="preload" href="/polices/bricolage-grotesque-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/v4/site.css?v=2eb44fb1">
+<link rel="stylesheet" href="/v4/site.css?v=8fc6c2af">
 </head>
 <body>
 <header class="entete">
@@ -148,39 +148,15 @@
       <div><h3>Fonctionnalités</h3><ul><li><a href="/fonctionnalites#inscrire">Inscrire</a></li><li><a href="/fonctionnalites#encaisser">Encaisser</a></li><li><a href="/fonctionnalites#organiser">Organiser</a></li><li><a href="/fonctionnalites#vendre">Vendre</a></li></ul></div>
       <div><h3>Ressources</h3><ul><li><a href="/ressources#guides">Guides pratiques</a></li><li><a href="/ressources#articles">Articles</a></li><li><a href="/ressources#comparatifs">Comparatifs et outils</a></li></ul></div>
       <div><h3>Pour qui</h3><ul><li><a href="/pour-qui#sports">Clubs de sport</a></li><li><a href="/pour-qui#activites">Musique et théâtre</a></li><li><a href="/pour-qui#profils">Votre rôle</a></li></ul></div>
-      <div><h3>OnCluby</h3><ul><li><a href="/demo" data-contact>Contact</a></li><li><a href="/recommander">Transmettre à mon club</a></li><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/conditions">Conditions générales</a></li><li><a href="/confidentialite">Confidentialité</a></li><li><a href="/credits-photos">Crédits photos</a></li></ul></div>
+      <div><h3>OnCluby</h3><ul><li><a href="/demo" data-contact>Contact</a></li><li><a href="/recommander">Transmettre à mon club</a></li><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/conditions">Conditions générales</a></li><li><a href="/confidentialite">Confidentialité</a></li><li><a href="/credits-photos">Crédits photos</a></li><li><button type="button" data-mesure-ouvrir>Mesure d’audience</button></li></ul></div>
     </div>
     <div class="bas"><span>© 2026 OnCluby</span><span class="langues-pied"><b>Français</b><a href="/es/ressources" hreflang="es" lang="es">Español</a></span></div>
   </div>
   <div class="grand-mot" aria-hidden="true">OnCluby</div>
 </footer>
-<dialog class="demande" id="demande-demo" aria-labelledby="titre-demande">
-  <form method="dialog" class="formulaire" id="formulaire-demo" novalidate>
-    <button class="fermer" type="button" aria-label="Fermer" data-fermer>×</button>
-    <div class="etape-form">
-      <h2 id="titre-demande">Demander une démo</h2>
-      <p class="chapeau">Quelques mots sur votre club, puis vous nous l’envoyez par WhatsApp ou par e-mail. On vous recontacte pour fixer le rendez-vous.</p>
-      <div class="champs">
-        <label>Prénom<input name="prenom" required autocomplete="given-name"></label>
-        <label>Nom<input name="nom" required autocomplete="family-name"></label>
-        <label class="large">Nom du club ou de l’association<input name="club" required autocomplete="organization"></label>
-        <label class="large">Votre rôle au club<select name="poste" required><option value="">Choisir</option><option>Président ou présidente</option><option>Trésorier ou trésorière</option><option>Secrétaire</option><option>Membre du bureau</option><option>Coach ou encadrant</option><option>Salarié du club</option><option>Autre</option></select></label>
-        <label class="large">E-mail ou téléphone<input name="contact" required autocomplete="email"></label>
-        <label class="large">Message<textarea name="message" rows="3" placeholder="Votre activité, le nombre d’adhérents, ce qui vous prend du temps…"></textarea></label>
-      </div>
-      <p class="erreur-form" role="alert" hidden>Il manque le prénom, le nom, le club, le rôle ou un moyen de vous recontacter.</p>
-      <button class="bouton plein" type="submit">Préparer ma demande</button>
-    </div>
-    <div class="merci" hidden>
-      <span class="rond-ok"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
-      <h2>Votre demande est prête.</h2>
-      <p class="chapeau">Envoyez-la-nous d’un geste : le message est déjà écrit avec vos réponses.</p>
-      <div class="envois"><a class="bouton plein" data-envoi="whatsapp" href="https://wa.me/33645049227" target="_blank" rel="noopener">Envoyer par WhatsApp</a><a class="bouton clair" data-envoi="email" href="mailto:onclub.contact@gmail.com">Envoyer par e-mail</a></div>
-      <p class="sous">Rien n’est enregistré sur le site : seul votre message nous parvient.</p>
-    </div>
-  </form>
-</dialog>
-<script src="/v4/site.js?v=76ecd212"></script>
+<script src="/v4/site.js?v=8ff6a580"></script>
+<script src="/js/mesure.js?v=fa8005e7" defer></script>
+<script src="/js/aide.js?v=29a39e83" defer></script>
 
 </body>
 </html>

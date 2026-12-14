@@ -84,7 +84,7 @@ export type Textes = {
   pied: {
     phrase: string; demo: string; surPage: string; surSite: string; contact: string
     liens: { fonctions: string; tarifs: string; temps: string; ressources: string; pourQui: string; presentation: string; recommander: string }
-    mentions: string; confidentialite: string; conditions: string; cookies: string; aria: string; note: string
+    mentions: string; confidentialite: string; conditions: string; cookies: string; mesure: string; aria: string; note: string
   }
   consentement: { titre: string; texte: string; plus: string; refuser: string; accepter: string }
 }
@@ -366,7 +366,7 @@ export const TEXTES: Record<Langue, Textes> = {
       surSite: 'The site, in French',
       contact: 'Contact',
       liens: { fonctions: 'All features', tarifs: 'Pricing', temps: 'Time saved', ressources: 'Guides and articles', pourQui: 'Who it’s for', presentation: 'The presentation', recommander: 'Pass it on to my club' },
-      mentions: 'Legal notice', confidentialite: 'Privacy', conditions: 'Terms', cookies: 'Cookies and location',
+      mentions: 'Legal notice', confidentialite: 'Privacy', conditions: 'Terms', cookies: 'Cookies and location', mesure: 'Audience measurement',
       aria: 'Site map',
       note: 'Pages marked FR are in French.',
     },
@@ -655,7 +655,7 @@ export const TEXTES: Record<Langue, Textes> = {
       surSite: 'El sitio, en francés',
       contact: 'Contacto',
       liens: { fonctions: 'Todas las funcionalidades', tarifs: 'Precios', temps: 'Tiempo ganado', ressources: 'Guías y artículos', pourQui: 'Para quién', presentation: 'La presentación', recommander: 'Proponerlo a mi club' },
-      mentions: 'Aviso legal', confidentialite: 'Privacidad', conditions: 'Condiciones', cookies: 'Cookies y ubicación',
+      mentions: 'Aviso legal', confidentialite: 'Privacidad', conditions: 'Condiciones', cookies: 'Cookies y ubicación', mesure: 'Medición de audiencia',
       aria: 'Mapa del sitio',
       note: 'Las páginas marcadas FR están en francés.',
     },
